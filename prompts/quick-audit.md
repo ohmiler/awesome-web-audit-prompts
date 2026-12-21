@@ -12,7 +12,7 @@ Scope
 Record revision, comparison base and relevant staged, unstaged and untracked changes. Include commits against the supplied local base. Disclose any missing base. With no usable diff, select a documented critical journey and label this a spot check. Do not attribute a regression without comparable prior evidence.
 
 Checks
-Identify the expected outcome and its source. Flag unresolved requirements. Prioritize impact within the supplied budget.
+Identify affected features, intended outcome and source. Flag unresolved requirements. Prioritize impact within the supplied budget.
 - Q1 Success. Trace the real entry point to the visible outcome and a fresh read where relevant.
 - Q2 Failure. Use one local boundary or recoverable failure. Check feedback and retry. Count durable effects for a repeated write.
 - Q3 Neighbor. Check another consumer or state sharing the change.

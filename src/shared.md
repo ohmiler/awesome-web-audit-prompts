@@ -11,7 +11,7 @@ Inspect commands and scripts before running them. Use the project's existing too
 
 ## Records
 
-Use only approved policies, redacted templates, attestations and existing review or test records. Do not run commands or new tests. Distinguish written intent from independently evidenced effectiveness. Missing, expired or out-of-scope evidence blocks verification. Record what would resolve the gap.
+Use only supplied, approved and redacted records relevant to this review. Do not run commands, initiate new tests or access live systems. Distinguish documented intent from verified outcomes. Missing, expired or out-of-scope evidence blocks verification. State which dated record would resolve the gap.
 
 ## Plan
 
@@ -40,16 +40,30 @@ Persist only the named Markdown report by default. Choose an unused suffix if it
 
 ## Rubric
 
-SCORING RULES v2
+SCORING RULES v3
 Score only the weighted domains below. Before testing, list distinct cases for every applicable category and assign each case to one primary category within that domain. Keep this allocation fixed and disclose any revision. Exclude only justified N/A cases. Keep pending cases visible. For each applicable category, divide its weight equally among its applicable cases. Pass earns the case share, Fail earns zero and cites a Finding ID. Blocked and Not tested are unscored. Never deduct again for the same case, repeated observation or duplicate finding.
 Show earned points, evaluated maximum (shares of Pass and Fail), applicable maximum (including unknown shares) and case coverage separately. Round only totals to one decimal. A 10-point category with one Pass, one Fail and two Blocked earns 2.5 out of 5 evaluated, with 10 applicable. If a relevant category has no case plan, withhold the domain score. Show N/A only if nothing applies. Never scale a partial score to 100. Compare only matching rubrics, scope and case allocations. Scores cannot override blockers.
+
+## Discovery
+
+PROJECT DISCOVERY
+Before choosing tests, identify the product type, release stage, target version, intended users, roles, supported devices, locales and business promises. Use available requirements, route and navigation definitions, forms, APIs, data models, workers, integrations, flags and test inventories. Compare promised features with reachable entry points, including admin tools, background jobs and recovery paths. Keep promised but missing features visible. Mark unknown scope explicitly.
+Choose priorities from the actual product. For landing pages follow conversion and attribution. For e-commerce trace payment, stock and refund. For SaaS trace subscription, tenant lifecycle and usage. For learning platforms follow enrollment to access, progress and certification. For dashboards reconcile filters, totals and exports. For CMSs trace publishing to discovery. For bookings check time zones and overlapping reservations. For marketplaces trace payouts, commissions and disputes. For AI products evaluate task quality, cost and fallback. Combine profiles as needed.
+
+COVERAGE MATRIX
+Create this table before execution and update it in the final report.
+Feature ID | Feature or journey | Role and entry point | Priority and rationale | Module and topic IDs | Required Case IDs | Status | Evidence or gap
+Use Critical, High, Medium or Low according to user impact. Map each discovered feature to at least one case, or record why a case cannot yet be specified. Include an explicit row for every unmapped or untested critical feature. Keep this inventory separate from case counts.
+Triage all {{moduleCount}} modules. List the selected modules and give a reason for every other module. Use N/A only for a documented non-applicable capability. Missing tools or evidence mean Blocked. Time limits or a user exclusion mean Not tested for applicable work. Do not infer absence from an empty search. Run only applicable checks in priority order. Start with the highest-impact end-to-end journey and cover the relevant UI, contract, service, storage, side effects and recovery.
+Report feature coverage as fully evaluated applicable features / all discovered applicable features, with counts by priority. Show N/A for an empty denominator. Give the numerator, denominator and remaining Feature IDs. A feature is fully evaluated only when all required cases have Pass or Fail results and no known scope gap remains. Report failed features separately. Never infer whole-product coverage from a sample or high case coverage.
 
 ## Full
 
 FULL AUDIT
-Address all 16 modules in order, starting with the critical journeys. Trace UI, contract, service, storage, side effects and recovery together. For security use approved records only. Keep frontend and backend scores separate. Evaluate release gates last, then place the single release verdict first in the report.
-An arrow maps a local topic to instructions already given under another ID. Apply them in the new context. Reuse a Case ID and evidence only if requirement, scope, revision, local changes, environment, fixture, method and expected result match. Otherwise create a separate case. For example, the same query measured on two different datasets requires two cases.
-After each module, update a compact progress table in the same report with completed topics, evidence IDs, pending cases, blockers and the next step. If time or context runs short, preserve the ledger and checkpoint, label coverage partial and list untouched modules. Never mark untouched work N/A by default. On resuming from a specified report, revalidate the baseline and reuse only matching evidence. Keep the prior report intact.
+The module catalog below supplies instructions for this single report. Resolve arrows by reading the referenced topic in this prompt, even if its parent module is skipped. Apply the instructions in the selected context without automatically adding that parent to scope.
+Reuse a Case ID and evidence only if requirement, scope, revision, local changes, environment, fixture, method and expected result match. Otherwise create a separate case. Keep frontend and backend scores separate. Security, post-deployment and cost reviews use supplied approved records only. Never run live checks.
+After each selected module, update a progress table in the same report with completed topics, evidence IDs, pending cases, blockers and the next step. If interrupted, mark coverage partial and list untouched modules. On resuming from a specified report, revalidate the baseline and reuse only matching evidence. Keep the prior report intact.
+Evaluate applicable release gates last. A post-deployment observation concerns an existing release. A readiness verdict concerns a proposed release. Keep them distinct. If no release assessment is applicable, lead with an audit conclusion and omit the release verdict. If release readiness is requested but the candidate, mandatory evidence or critical coverage is missing, apply the decision rules below with that gap explicit.
 
 ## Recheck
 
@@ -59,14 +73,15 @@ RE-AUDIT
 3. Map each original issue to the implementation change. Distinguish cause removal, hidden symptoms and product scope changes. Repeat safe original acceptance tests at the same boundary, including a fresh read where relevant. Check shared callers, adjacent states and recovery. Keep new findings separate with links to their parent IDs.
 4. Keep Case status separate from finding disposition. Add a table with original Finding ID, original and current severity, prior failure, acceptance rule, comparability, current Case and Evidence IDs, disposition and remaining risk.
 5. Use Verified fixed only when every required acceptance case passes under comparable conditions. A skip or weaker assertion cannot establish a fix. Use Partial for demonstrated incomplete resolution, Still reproducible for a continuing defect, Regressed for a failure after a verified fix, Unable to verify for insufficient evidence and No longer applicable only with a documented scope change.
-6. Show verified fixes / all applicable prior Finding IDs, including blocked or unverified items in the denominator. Exclude new findings and documented inapplicable IDs. Use N/A if none apply. Keep scope changes separate from fixes. Compare scores only with equivalent coverage. Limit the decision to the rechecked scope.
+6. If the baseline used the former combined SEO and accessibility review, map each prior case by requirement to Technical SEO or Accessibility. Preserve original finding IDs even when topic IDs or report names changed. Do not compare scores across different rubrics.
+7. Show verified fixes / all applicable prior Finding IDs, including blocked or unverified items in the denominator. Exclude new findings and documented inapplicable IDs. Use N/A if none apply. Keep scope changes separate from fixes. Compare scores only with equivalent coverage. Limit the decision to the rechecked scope.
 
 ## Verdict
 
 RELEASE DECISION
-List every required gate, candidate revision, owner, evidence date, status, remaining action and retest. Map each open P1 to the documented release rule. Record accepted exceptions only with approval evidence, owner, scope and expiry. Never assume acceptance. Apply the first matching rule and give one verdict.
+For an applicable release assessment, list every required gate, candidate revision, owner, evidence date, status, remaining action and retest. Map each open P1 to the documented release rule. Record accepted exceptions only with approval evidence, owner, scope and expiry. Never assume acceptance. Apply the first matching rule and give one verdict.
 1. NOT READY when a confirmed blocker or failed mandatory gate remains, even with other evidence missing.
-2. INSUFFICIENT EVIDENCE when required criteria, checks, signoffs or decisions are missing, stale, contradictory or unverified.
+2. INSUFFICIENT EVIDENCE when the candidate, release-critical journeys, required criteria, checks, signoffs or decisions are missing, stale, contradictory or unverified.
 3. READY WITH CONDITIONS only after all mandatory gates pass and every remaining condition is explicitly bounded and non-blocking. List each condition, owner and review date.
 4. READY when every required gate is verified and no condition remains.
 A score never overrides a release gate. Do not release anything.
@@ -82,7 +97,7 @@ Scope
 Record revision, comparison base and relevant staged, unstaged and untracked changes. Include commits against the supplied local base. Disclose any missing base. With no usable diff, select a documented critical journey and label this a spot check. Do not attribute a regression without comparable prior evidence.
 
 Checks
-Identify the expected outcome and its source. Flag unresolved requirements. Prioritize impact within the supplied budget.
+Identify affected features, intended outcome and source. Flag unresolved requirements. Prioritize impact within the supplied budget.
 - Q1 Success. Trace the real entry point to the visible outcome and a fresh read where relevant.
 - Q2 Failure. Use one local boundary or recoverable failure. Check feedback and retry. Count durable effects for a repeated write.
 - Q3 Neighbor. Check another consumer or state sharing the change.

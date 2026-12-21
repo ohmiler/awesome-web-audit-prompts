@@ -65,6 +65,10 @@ API10. DELIVERY
 - Model retries, delays, duplicate and out-of-order events.
 - Replay local mock events in two sequences and compare final effects.
 
+API11. CONTRACT GOVERNANCE
+- Map each supported consumer to schema version, compatibility window, change owner, approval record, deprecation notice and removal criteria.
+- Compare existing contract results for the oldest supported consumer and the current version. Identify gaps in migration sequencing, sunset evidence and rollback support.
+
 REPORT IN THAI
 Keep English technical terms. Lead with the conclusion, highest-impact verified outcome and first action. Include scope, requested tables, ledger, limitations and next verification steps.
 Show counts by status. Execution coverage = (Pass + Fail) / (Pass + Fail + Blocked + Not tested). Report N/A for a zero denominator. Count each Case ID once across all topics and retries. State what the sample leaves unknown.

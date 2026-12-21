@@ -61,6 +61,10 @@ OPS09. OPERATIONS
 - Review capacity headroom, alarms, backup and post-release smoke checks.
 - Create a release timeline with success criteria and stop conditions.
 
+OPS10. RELEASE STRATEGY AND INFRASTRUCTURE AS CODE
+- Map infrastructure as code to the intended environments, ownership, versioned plans and existing drift reports. Never apply a plan or query live infrastructure.
+- When applicable, trace canary cohorts or blue-green traffic switches, health thresholds, compatibility windows and rollback points from approved records. Identify who stops or resumes the rollout.
+
 REPORT IN THAI
 Keep English technical terms. Lead with the conclusion, highest-impact verified outcome and first action. Include scope, requested tables, ledger, limitations and next verification steps.
 Show counts by status. Execution coverage = (Pass + Fail) / (Pass + Fail + Blocked + Not tested). Report N/A for a zero denominator. Count each Case ID once across all topics and retries. State what the sample leaves unknown.

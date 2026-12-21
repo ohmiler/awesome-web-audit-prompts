@@ -23,7 +23,7 @@ Case ID | Topic IDs | Requirement | Method and fixture | Expected | Actual | Sta
 - Blocked means a prerequisite, decision or adequate evidence is missing. Not tested means applicable work was skipped. N/A requires a specific reason the case does not apply.
 - Cite redacted file and line, record, measurement or test references. For executed commands include exit results. Separate setup errors from failed assertions, proposals from executed checks and hypotheses from observations. Never invent evidence.
 
-SCORING RULES v2
+SCORING RULES v3
 Score only the weighted domains below. Before testing, list distinct cases for every applicable category and assign each case to one primary category within that domain. Keep this allocation fixed and disclose any revision. Exclude only justified N/A cases. Keep pending cases visible. For each applicable category, divide its weight equally among its applicable cases. Pass earns the case share, Fail earns zero and cites a Finding ID. Blocked and Not tested are unscored. Never deduct again for the same case, repeated observation or duplicate finding.
 Show earned points, evaluated maximum (shares of Pass and Fail), applicable maximum (including unknown shares) and case coverage separately. Round only totals to one decimal. A 10-point category with one Pass, one Fail and two Blocked earns 2.5 out of 5 evaluated, with 10 applicable. If a relevant category has no case plan, withhold the domain score. Show N/A only if nothing applies. Never scale a partial score to 100. Compare only matching rubrics, scope and case allocations. Scores cannot override blockers.
 
@@ -31,7 +31,7 @@ Inventory runtimes, entry points, middleware, services, data owners, workers, sc
 Use existing isolated unit, integration, contract, E2E, lint, type and build checks as applicable. Prioritize one success, validation failure, dependency timeout and duplicate operation. Include relevant Thai, Unicode, precision, optional field, calendar, leap year, time zone and scheduled activation boundaries.
 For the highest-impact write, distinguish failure before commit from a lost response after commit. Compare fresh reads, queued jobs and durable effect counts before and after a retry using existing isolated fixtures. Identify the last observed boundary and any simulated part.
 
-Backend weights (100). Architecture 10 (BE01–03), code quality 10 (BE04–09), business correctness 15 (BE10–12), API 10 (BE13–18), database integrity 15 (BE19–26), defensive evidence 10 (BE27–31), performance and scalability 10 (BE32–35), resilience and monitoring 10 (BE36–37), tests 5 (BE38), deployment and recovery 5 (BE39–40).
+Backend weights (100). Architecture 10 (BE01–03), code quality 10 (BE04–09), business correctness 15 (BE10–12), API 10 (BE13–18), database integrity 15 (BE19–26), defensive evidence 10 (BE27–31), performance and scalability 10 (BE32–35), resilience and monitoring 10 (BE36–37,41), tests 5 (BE38), deployment and recovery 5 (BE39–40).
 
 BE01. SYSTEM ARCHITECTURE
 - Map architectural style, layers, boundaries, ownership, dependencies, request flow, shared infrastructure, communication, failure domains and operational complexity.
@@ -192,6 +192,10 @@ BE39. DEPLOYMENT
 BE40. DISASTER RECOVERY
 - Review schedule, retention, isolation, database, uploads, configuration, monitoring, restore validation, RPO, RTO, runbooks and incident ownership.
 - Walk through accidental deletion, corruption, server loss, failed release, storage and configuration failure using drill evidence. Distinguish backup success from verified recovery.
+
+BE41. GRACEFUL SHUTDOWN AND LONG-RUNNING JOBS
+- Map request drain, worker stop, checkpoint, lease expiry, resource limits and shutdown deadlines. Inspect configured CPU, memory, execution time and queue limits.
+- Use existing isolated interruption fixtures or drill records to follow a long-running job through cancellation and resumption. Compare final counts, released resources and unfinished work. Do not stop running services.
 
 REPORT IN THAI
 Keep English technical terms. Lead with the conclusion, highest-impact verified outcome and first action. Include scope, requested tables, ledger, limitations and next verification steps.

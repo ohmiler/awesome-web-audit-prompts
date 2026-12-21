@@ -57,6 +57,10 @@ ARC08. DECISION RECORD
 - Compare implementation with ADRs, tests and onboarding instructions.
 - Draft a decision with context, alternatives, tradeoffs, migration sequence and reversal point.
 
+ARC09. TECHNICAL DEBT AND PORTABILITY
+- Tie technical debt to observed change effort, incidents or maintenance burden. Identify provider-specific APIs, data formats and operational dependencies that limit portability.
+- Compare staying, extracting a boundary and migrating. Include data transfer, compatibility, downtime, retraining and reversal costs. Label assumptions and avoid unsupported estimates.
+
 REPORT IN THAI
 Keep English technical terms. Lead with the conclusion, highest-impact verified outcome and first action. Include scope, requested tables, ledger, limitations and next verification steps.
 Show counts by status. Execution coverage = (Pass + Fail) / (Pass + Fail + Blocked + Not tested). Report N/A for a zero denominator. Count each Case ID once across all topics and retries. State what the sample leaves unknown.

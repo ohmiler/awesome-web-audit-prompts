@@ -61,6 +61,10 @@ BL09. RECONCILIATION
 - Identify how unsettled records are discovered and repaired.
 - Compare independent totals and list unresolved states with product decisions.
 
+BL10. SUBSCRIPTION LIFECYCLE
+- Where subscriptions exist, trace trial, activation, renewal, plan change, failed collection, grace period and cancellation at period end under a fixed clock.
+- Recalculate mid-cycle proration, credits and partial refunds using the documented rounding policy. Reconcile invoice, payment ledger, access rights and visible balance after duplicate or late events.
+
 REPORT IN THAI
 Keep English technical terms. Lead with the conclusion, highest-impact verified outcome and first action. Include scope, requested tables, ledger, limitations and next verification steps.
 Show counts by status. Execution coverage = (Pass + Fail) / (Pass + Fail + Blocked + Not tested). Report N/A for a zero denominator. Count each Case ID once across all topics and retries. State what the sample leaves unknown.

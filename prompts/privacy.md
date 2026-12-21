@@ -57,6 +57,10 @@ PRIV08. GOVERNANCE
 - Identify applicable privacy frameworks only from confirmed scope.
 - Prepare questions about PDPA, notices, policy owners and licensing for qualified review.
 
+PRIV09. PORTABILITY AND CONSENT HISTORY
+- Map a fictional export request to a documented portable format, field scope, timing and delivery process. Compare the sample with active, archived and derived data.
+- Reconstruct consent history with policy version, purpose, effective time and withdrawal. Compare it with processing records, recipients and exceptions. Use sanitized records only.
+
 REPORT IN THAI
 Keep English technical terms. Lead with the conclusion, highest-impact verified outcome and first action. Include scope, requested tables, ledger, limitations and next verification steps.
 Show counts by status. Execution coverage = (Pass + Fail) / (Pass + Fail + Blocked + Not tested). Report N/A for a zero denominator. Count each Case ID once across all topics and retries. State what the sample leaves unknown.

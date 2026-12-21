@@ -61,6 +61,10 @@ PROD09. DECISION
 - Combine release gates without averaging away blockers. For each open P1 record its release rule and any documented exception with approval, scope, owner and expiry.
 - Name each condition, supporting proof, assigned role, deadline if known and retest step. Treat an unknown required decision as an evidence gap.
 
+PROD10. ROLLOUT, FLAGS AND SIGN-OFF
+- Match rollout strategy, initial audience, expansion criteria, observation windows, stop thresholds and rollback authority to the release plan.
+- List each consequential feature flag with default, intended cohort, owner, off-state evidence, expiry and cleanup plan. Match required sign-offs to this build and scope. Missing mandatory approvals remain unverified.
+
 REPORT IN THAI
 Keep English technical terms. Lead with the conclusion, highest-impact verified outcome and first action. Include scope, requested tables, ledger, limitations and next verification steps.
 Show counts by status. Execution coverage = (Pass + Fail) / (Pass + Fail + Blocked + Not tested). Report N/A for a zero denominator. Count each Case ID once across all topics and retries. State what the sample leaves unknown.
@@ -69,9 +73,9 @@ P0 = confirmed release blocker, P1 = major impact, P2 = material friction, P3 = 
 Reconcile IDs, totals and references. Verify project files and user edits were preserved. Return the report path or the report in chat if writing is unavailable.
 
 RELEASE DECISION
-List every required gate, candidate revision, owner, evidence date, status, remaining action and retest. Map each open P1 to the documented release rule. Record accepted exceptions only with approval evidence, owner, scope and expiry. Never assume acceptance. Apply the first matching rule and give one verdict.
+For an applicable release assessment, list every required gate, candidate revision, owner, evidence date, status, remaining action and retest. Map each open P1 to the documented release rule. Record accepted exceptions only with approval evidence, owner, scope and expiry. Never assume acceptance. Apply the first matching rule and give one verdict.
 1. NOT READY when a confirmed blocker or failed mandatory gate remains, even with other evidence missing.
-2. INSUFFICIENT EVIDENCE when required criteria, checks, signoffs or decisions are missing, stale, contradictory or unverified.
+2. INSUFFICIENT EVIDENCE when the candidate, release-critical journeys, required criteria, checks, signoffs or decisions are missing, stale, contradictory or unverified.
 3. READY WITH CONDITIONS only after all mandatory gates pass and every remaining condition is explicitly bounded and non-blocking. List each condition, owner and review date.
 4. READY when every required gate is verified and no condition remains.
 A score never overrides a release gate. Do not release anything.

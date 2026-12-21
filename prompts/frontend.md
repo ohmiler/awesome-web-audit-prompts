@@ -23,7 +23,7 @@ Case ID | Topic IDs | Requirement | Method and fixture | Expected | Actual | Sta
 - Blocked means a prerequisite, decision or adequate evidence is missing. Not tested means applicable work was skipped. N/A requires a specific reason the case does not apply.
 - Cite redacted file and line, record, measurement or test references. For executed commands include exit results. Separate setup errors from failed assertions, proposals from executed checks and hypotheses from observations. Never invent evidence.
 
-SCORING RULES v2
+SCORING RULES v3
 Score only the weighted domains below. Before testing, list distinct cases for every applicable category and assign each case to one primary category within that domain. Keep this allocation fixed and disclose any revision. Exclude only justified N/A cases. Keep pending cases visible. For each applicable category, divide its weight equally among its applicable cases. Pass earns the case share, Fail earns zero and cites a Finding ID. Blocked and Not tested are unscored. Never deduct again for the same case, repeated observation or duplicate finding.
 Show earned points, evaluated maximum (shares of Pass and Fail), applicable maximum (including unknown shares) and case coverage separately. Round only totals to one decimal. A 10-point category with one Pass, one Fail and two Blocked earns 2.5 out of 5 evaluated, with 10 applicable. If a relevant category has no case plan, withhold the domain score. Show N/A only if nothing applies. Never scale a partial score to 100. Compare only matching rubrics, scope and case allocations. Scores cannot override blockers.
 
@@ -32,7 +32,7 @@ Inventory routes, templates, layouts, overlays, integrations and critical journe
 Basic (default). Inspect one representative route per template at 375, 768 and 1440 CSS px, including a page beyond the homepage where available. Complete the critical journey by keyboard and touch emulation using long Thai text. Check 200% resizing, loading, empty, error and retry states. Inspect full-page and viewport captures, computed styles, console errors, failed requests, layout shifts, focus and scroll.
 Extended. Expand for supported targets, high-risk breakpoints, observed failures or an explicit request. Select from 320×568, 375×812, 390×844, 430×932, 768×1024, 1024×768, 1280×800, 1440×900, 1920×1080, 2560×1440 and intermediate widths. Include relevant orientations, browsers, reduced motion, dark mode, high contrast, slow network, offline, limited devices, multiple tabs and interrupted transitions. Distinguish emulation from physical devices. Record exact combinations tested and gaps.
 
-Frontend weights (100). Visual hierarchy and composition 15 (FE01,02,07,08), typography and spacing 10 (FE03,05), UX and navigation 10 (FE09–11,13,14), responsive 10 (FE15,18), accessibility 10 (FE04,16), functional behavior 10 (FE12,19), performance 10 (FE20), code and architecture 10 (FE21,22), design system 5 (FE06,23), motion 5 (FE17), SEO and reliability 5 (FE24,25).
+Frontend weights (100). Visual hierarchy and composition 15 (FE01,02,07,08), typography and spacing 10 (FE03,05), UX and navigation 10 (FE09–11,13,14), responsive and visual regression 10 (FE15,18,26), accessibility 10 (FE04,16), functional behavior 10 (FE12,19), performance 10 (FE20), code and architecture 10 (FE21,22), design system 5 (FE06,23), motion 5 (FE17), SEO and reliability 5 (FE24,25).
 
 FE01. VISUAL HIERARCHY
 - Identify primary and secondary focal points, reading order, weight, heading levels, competing distractions, CTA prominence and scannability above the fold.
@@ -133,6 +133,10 @@ FE24. SEO AND SEMANTICS
 FE25. DEFENSIVE ENGINEERING AND RELIABILITY
 - Review approved standards for safe rendering, sanitization, configuration, client storage, log and URL privacy, external links, dependency maintenance, server responsibility, error boundaries, cancellation, retry and timeouts.
 - Use documented controls and mock a network interruption. Check graceful degradation and recovery without exposing private data.
+
+FE26. VISUAL REGRESSION AND PRINT
+- Compare rendered pages to an approved baseline using the same viewport, device scale, fonts, fixture and stable animation state. Explain meaningful visual changes and differences across devices. Treat missing baselines as unknown regression evidence.
+- Where printing is supported, inspect print preview for page breaks, hidden controls, repeated headers, legible tables and clipped receipts. Include a cross-device handoff such as resuming a saved draft when supported.
 
 REPORT IN THAI
 Keep English technical terms. Lead with the conclusion, highest-impact verified outcome and first action. Include scope, requested tables, ledger, limitations and next verification steps.

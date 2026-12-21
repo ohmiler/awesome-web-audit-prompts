@@ -61,6 +61,10 @@ INT09. RECOVERY
 - Document retry ownership across application, job runner and provider.
 - Trace one failed fixture through reconciliation and user-visible recovery.
 
+INT10. PROVIDER VERSION PARITY
+- Compare the pinned adapter, documented provider version, mock schema, approved sandbox results and dated production behavior records where available.
+- List differences in event versions, timing, quotas and supported features. Use approved fixtures for compatibility checks and keep unverified production behavior explicit.
+
 REPORT IN THAI
 Keep English technical terms. Lead with the conclusion, highest-impact verified outcome and first action. Include scope, requested tables, ledger, limitations and next verification steps.
 Show counts by status. Execution coverage = (Pass + Fail) / (Pass + Fail + Blocked + Not tested). Report N/A for a zero denominator. Count each Case ID once across all topics and retries. State what the sample leaves unknown.

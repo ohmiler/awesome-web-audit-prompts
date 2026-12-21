@@ -67,6 +67,14 @@ DB10. DISASTER RECOVERY
 - Review schedule, retention, isolation, database, uploads, configuration, monitoring, restore validation, RPO, RTO, runbooks and incident ownership.
 - Walk through accidental deletion, corruption, server loss, failed release, storage and configuration failure using drill evidence. Distinguish backup success from verified recovery.
 
+DB11. ARCHIVING AND HISTORICAL READS
+- Trace retention cutoffs, archive ownership and historical reads across schema versions. Compare archived and active totals at the boundary using synthetic records.
+- Verify whether prior prices, status and timestamps can be reconstructed from versioned data. Review restoration evidence without changing the database.
+
+DB12. IMPORT AND EXPORT
+- Trace a synthetic round trip through supported formats, encodings, Thai text, dates, nulls, identifiers and monetary precision.
+- Compare row counts, rejected rows, partial failure, retry and deduplication. Use existing isolated fixtures only. Never import into persistent stores.
+
 REPORT IN THAI
 Keep English technical terms. Lead with the conclusion, highest-impact verified outcome and first action. Include scope, requested tables, ledger, limitations and next verification steps.
 Show counts by status. Execution coverage = (Pass + Fail) / (Pass + Fail + Blocked + Not tested). Report N/A for a zero denominator. Count each Case ID once across all topics and retries. State what the sample leaves unknown.

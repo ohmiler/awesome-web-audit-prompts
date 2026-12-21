@@ -23,7 +23,7 @@ Case ID | Topic IDs | Requirement | Method and fixture | Expected | Actual | Sta
 - Blocked means a prerequisite, decision or adequate evidence is missing. Not tested means applicable work was skipped. N/A requires a specific reason the case does not apply.
 - Cite redacted file and line, record, measurement or test references. For executed commands include exit results. Separate setup errors from failed assertions, proposals from executed checks and hypotheses from observations. Never invent evidence.
 
-Check feature completeness against documented promises, irrespective of authorship. For each claim record intended mode, active flags, reachable entry point, adapter, persistence, test assertions and observed final outcome. Compare demo and intended release paths without invoking live services. A fixture reachable only in a test or demo does not establish simulated release behavior. Mark the claim Unverified if its intended path cannot be established. Never infer authorship from style.
+Check feature completeness against documented promises, irrespective of authorship. For AI-powered products, separate proof that the adapter is wired up from evidence of model quality, retrieval accuracy or grounding. For each claim record intended mode, active flags, reachable entry point, adapter, persistence, test assertions and observed final outcome. Compare demo and intended release paths without invoking live services. A fixture reachable only in a test or demo does not establish simulated release behavior. Mark the claim Unverified if its intended path cannot be established. Never infer authorship from style.
 
 AI01. CLAIMS
 - Inventory promised features from acceptance criteria, verified project docs and task reports.

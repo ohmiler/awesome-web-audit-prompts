@@ -61,6 +61,10 @@ REL09. CAPACITY
 - Inspect resource saturation, queue growth and log retention.
 - Explain which signal would show imminent exhaustion and who owns the response.
 
+REL10. SYNTHETIC MONITORING AND DEPENDENCIES
+- Match existing synthetic monitoring evidence to a critical business journey, cadence, location, last success, failure window and alert owner. Do not initiate probes.
+- Compare user symptoms, dependency health, queue state and provider incident records. Separate a missing telemetry interval from verified availability.
+
 REPORT IN THAI
 Keep English technical terms. Lead with the conclusion, highest-impact verified outcome and first action. Include scope, requested tables, ledger, limitations and next verification steps.
 Show counts by status. Execution coverage = (Pass + Fail) / (Pass + Fail + Blocked + Not tested). Report N/A for a zero denominator. Count each Case ID once across all topics and retries. State what the sample leaves unknown.

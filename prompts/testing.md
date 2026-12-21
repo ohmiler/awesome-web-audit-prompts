@@ -61,6 +61,14 @@ QA09. TEST PLAN
 - Rank gaps by impact, frequency and detectability.
 - Specify the lowest useful test level, fixture, action, oracle and cleanup for each gap.
 
+QA10. VISUAL AND SNAPSHOT QUALITY
+- Compare representative visual regression tests and snapshots with the behavior they protect. Check baseline approval, unstable regions and a prior meaningful change.
+- Identify broad exclusions, blanket updates or missing viewports that could hide failures. Do not update snapshots.
+
+QA11. TEST DATA MANAGEMENT
+- Trace fixture creation, ownership, versioning, isolation and cleanup across local and CI runs. Use only synthetic examples.
+- Check repeatability under fixed seeds and clocks and whether stale data or shared state can change the result.
+
 REPORT IN THAI
 Keep English technical terms. Lead with the conclusion, highest-impact verified outcome and first action. Include scope, requested tables, ledger, limitations and next verification steps.
 Show counts by status. Execution coverage = (Pass + Fail) / (Pass + Fail + Blocked + Not tested). Report N/A for a zero denominator. Count each Case ID once across all topics and retries. State what the sample leaves unknown.
