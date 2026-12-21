@@ -1,135 +1,79 @@
 # Awesome Web Audit Prompts
 
-ชุดคำสั่งตรวจ Web App ด้วย AI Coding Agent โดย MilerDev • **28 Prompts** • รายงานภาษาไทย
+**28 Prompts** โดย MilerDev สำหรับให้ AI ตรวจเว็บและสรุปผลเป็นภาษาไทย พร้อมหลักฐานและคำแนะนำว่าควรแก้อะไรก่อน
 
-เลือกใช้ 3 คำสั่งหลักหรือเจาะจงจาก 25 หมวดด้านล่าง ทุกไฟล์คัดลอกไปใช้ได้จบในตัว ไม่ต้องติดตั้งแพ็กเกจจาก repo นี้
+## เริ่มจากตัวไหนดี
 
-## เริ่มตรงนี้
-
-| คุณกำลังทำอะไร | เลือกหนึ่งไฟล์ | รายงาน |
+| อยากตรวจอะไร | เลือก Prompt | ไฟล์รายงาน |
 | --- | --- | --- |
-| เพิ่งแก้โค้ด อยากดูผลกระทบต่อหนึ่งเส้นทางและจุดข้างเคียง | [Quick Audit](prompts/quick-audit.md) | QUICK-AUDIT.md |
-| อยากสำรวจทั้งระบบและตรวจเฉพาะหมวดที่เกี่ยวข้อง | [Full Audit](prompts/full-audit.md) | WEB-AUDIT.md |
-| แก้บั๊กแล้ว อยากยืนยันผลเทียบกับรายงานเดิม | [Re-Audit](prompts/re-audit.md) | RE-AUDIT.md |
+| ตรวจเว็บครั้งแรก หรืออยากดูภาพรวมทั้งระบบ | [Full Audit](prompts/full-audit.md) | WEB-AUDIT.md |
+| เพิ่งแก้โค้ด อยากรู้ว่ากระทบส่วนไหนบ้าง | [Quick Audit](prompts/quick-audit.md) | QUICK-AUDIT.md |
+| แก้บั๊กแล้ว อยากเทียบผลกับรายงานเดิม | [Re-Audit](prompts/re-audit.md) | RE-AUDIT.md |
 
-1. เปิดโฟลเดอร์ **แอปของคุณ** ใน Claude Code, Codex, Cursor หรือเครื่องมือที่อ่านโปรเจกต์ได้
-2. เปิดไฟล์ที่เลือก กด Copy ที่กรอบโค้ด แล้ววางในแชตของ Agent
-3. ต่อท้ายด้วยขอบเขต เวอร์ชัน ผลที่คาดหวัง และหลักฐานที่อนุญาตให้ใช้ ถ้าใช้ Quick Audit ให้ระบุสาขาหรือ commit ในเครื่องที่ต้องการเทียบ ถ้าใช้ Re-Audit ให้ระบุรายงานเดิม
-4. อ่านผลและหลักฐานก่อนตัดสินใจแก้ไข ระยะเวลาและค่าใช้จ่ายขึ้นอยู่กับขอบเขตและเครื่องมือที่มี
+ถ้ายังไม่แน่ใจ ให้เริ่มจาก **Full Audit** ไฟล์เดียว AI จะสำรวจฟีเจอร์ของเว็บและเลือกหมวดที่เกี่ยวข้องให้
 
-### ตัวอย่างบริบทสำหรับเว็บขายคอร์ส
+## วิธีใช้
 
-> เว็บนี้ใช้ Next.js + SQLite เน้นซื้อคอร์สจนเข้าเรียนได้ ใช้ Payment Mock เท่านั้น เมื่อได้รับเหตุการณ์ชำระเงินเดิมซ้ำหรือเปิดหน้ายืนยันอีกครั้ง ต้องบันทึกยอดขาย 1,990 บาท ให้สิทธิ์เรียน และนับ Conversion อย่างละหนึ่งครั้ง ตรวจอีเมลผ่านกล่องรับจำลอง
+1. เปิดโปรเจกต์เว็บไซต์ของคุณใน Claude Code, Codex หรือ Cursor
+2. คลิกชื่อ Prompt ในตาราง แล้วกด **Copy** ที่มุมกรอบโค้ด
+3. วางในแชตของ AI ถ้าใช้ Re-Audit ให้ระบุชื่อไฟล์รายงานเดิมด้วย แล้วกดส่ง
 
-## Full Audit เลือกตรวจอะไรบ้าง
+ถ้าอยากเน้นจุดใดเป็นพิเศษ ให้พิมพ์ต่อท้าย Prompt เช่น
 
-Agent สำรวจฟีเจอร์จากข้อกำหนด หน้าจอ API งานเบื้องหลัง และการเชื่อมต่อก่อนเลือกจาก 25 หมวด ฟีเจอร์ที่ระบุไว้แต่ยังหาจุดเข้าใช้งานไม่พบต้องปรากฏในรายงานด้วย จากนั้น Agent จะจัดลำดับตามผลกระทบและทำตาราง Coverage Matrix
+> เว็บนี้ขายคอร์สออนไลน์ ช่วยตรวจตั้งแต่ชำระเงินจนเข้าเรียน ถ้าผู้ใช้รีเฟรชหน้ายืนยัน ต้องไม่บันทึกยอดขายหรือให้สิทธิ์เรียนซ้ำ ใช้การชำระเงินจำลองเท่านั้น
 
-| ตัวอย่างฟีเจอร์ | ความสำคัญ | หมวดที่เกี่ยวข้อง | ผลสมมติ |
-| --- | --- | --- | --- |
-| เรียกเก็บเงินและให้สิทธิ์เรียน | Critical | Business logic, Integration | Fail จากสิทธิ์ซ้ำ |
-| บันทึกยอดขายใน Analytics | High | Analytics | Blocked เพราะไม่มีหลักฐานปลายทาง |
-| อีเมลยืนยัน | High | Notifications | Pass เฉพาะการสร้างอีเมลจำลอง |
-| เปลี่ยนภาษา | Medium | Localization | Not tested เพราะหมดเวลา |
-| เข้าเรียนแบบออฟไลน์ | — | PWA | N/A ตามขอบเขตผลิตภัณฑ์ |
+ชุดคำสั่งนี้ใช้ตรวจและรายงานผล โดยไม่แก้โค้ดหรือ Deploy เว็บ หากพบ **Blocked** หรือ **Not tested** แปลว่ายังยืนยันผลส่วนนั้นไม่ได้
 
-- รายงานแสดงหมวดที่เลือก เหตุผลที่ข้าม ความครอบคลุมของฟีเจอร์ และจำนวนเคสที่ตรวจได้ข้อสรุปแยกกัน เคสที่ตรวจแล้วอาจไม่ผ่าน
-- หากต้องตรวจต่อ ให้ระบุชื่อรายงานที่บันทึกความคืบหน้าไว้ Agent จะเทียบเวอร์ชัน เงื่อนไข และหลักฐานก่อนใช้ผลเดิม
-- **ก่อนปล่อยรุ่น** ใช้ Production readiness ตัดสินความพร้อมของรุ่นที่เสนอ
-- **หลังปล่อยรุ่น** ใช้ Post-deployment ตรวจผลจากข้อมูลที่มีอยู่โดยไม่เข้าระบบจริง
+## เลือกตรวจเฉพาะเรื่องได้ 25 หมวด
 
-## เลือกตรวจเฉพาะเรื่อง
+### หน้าจอและการใช้งาน
 
-### หน้าจอ การค้นหา และผู้ใช้
-
-| Prompt | ใช้เมื่อ | รายงาน |
+| อยากตรวจอะไร | เลือก Prompt | ไฟล์รายงาน |
 | --- | --- | --- |
-| [Frontend](prompts/frontend.md) | ตรวจหน้าจอแบบ Basic หรือ Extended รวมการเปรียบเทียบภาพ การพิมพ์และการใช้ข้ามอุปกรณ์ | FRONTEND-AUDIT.md |
-| [Accessibility](prompts/accessibility.md) | ตรวจการเข้าถึงตาม WCAG 2.2 ทั้งหน้าสาธารณะและหน้าหลังเข้าสู่ระบบ | ACCESSIBILITY-AUDIT.md |
-| [Technical SEO](prompts/seo.md) | ตรวจการค้นพบหน้าเว็บ Canonical, Redirect, Structured Data และหลักฐานจาก Search Console | SEO-AUDIT.md |
-| [Internationalization and localization](prompts/i18n.md) | ตรวจการสลับภาษา ข้อความไทย พ.ศ. และ ค.ศ. เขตเวลาและสกุลเงิน | I18N-AUDIT.md |
-| [Analytics and tracking](prompts/analytics.md) | เทียบเหตุการณ์และยอดซื้อกับข้อมูลธุรกิจ ตรวจการนับซ้ำ UTM และ Consent | ANALYTICS-AUDIT.md |
-| [PWA and offline](prompts/pwa.md) | ตรวจการติดตั้ง การทำงานออฟไลน์ การซิงก์ และ Cache ข้ามเวอร์ชัน | PWA-AUDIT.md |
+| หน้าจอแสดงผลและใช้งานได้ดีทั้งมือถือและคอมพิวเตอร์ไหม | [Frontend](prompts/frontend.md) | FRONTEND-AUDIT.md |
+| ใช้คีย์บอร์ดหรือโปรแกรมอ่านหน้าจอทำงานจนจบได้ไหม | [Accessibility](prompts/accessibility.md) | ACCESSIBILITY-AUDIT.md |
+| มีอะไรทำให้ Google ค้นหาหน้าเว็บที่ต้องการไม่เจอ | [SEO](prompts/seo.md) | SEO-AUDIT.md |
+| เปลี่ยนภาษาแล้วข้อความ วันที่ และสกุลเงินถูกต้องไหม | [Localization](prompts/i18n.md) | I18N-AUDIT.md |
+| เน็ตหลุดแล้วกลับมาใช้งานต่อได้ไหม | [PWA & Offline](prompts/pwa.md) | PWA-AUDIT.md |
 
-### โค้ด ข้อมูล และกฎธุรกิจ
+### โค้ดและข้อมูล
 
-| Prompt | ใช้เมื่อ | รายงาน |
+| อยากตรวจอะไร | เลือก Prompt | ไฟล์รายงาน |
 | --- | --- | --- |
-| [Backend](prompts/backend.md) | ตรวจคำขอ งานเบื้องหลัง ขีดจำกัดทรัพยากร และการปิดระบบอย่างปลอดภัย | BACKEND-AUDIT.md |
-| [Database](prompts/database.md) | ตรวจ Schema, Query, Transaction การเก็บข้อมูลย้อนหลัง และการนำเข้าและส่งออกข้อมูล | DATABASE-AUDIT.md |
-| [API contracts](prompts/api.md) | ตรวจรูปแบบข้อมูล เวอร์ชัน ความเข้ากันได้กับแอปเดิม และแผนยุติการรองรับ | API-AUDIT.md |
-| [Architecture](prompts/architecture.md) | ประเมินผลกระทบของการแก้ระบบ หนี้ทางเทคนิค และต้นทุนการย้ายผู้ให้บริการ | ARCHITECTURE-AUDIT.md |
-| [Business logic](prompts/business-logic.md) | ตรวจเงื่อนไขธุรกิจ สถานะ ยอดเงิน ค่าสมาชิกตามสัดส่วน และการคืนเงิน | BUSINESS-LOGIC-AUDIT.md |
-| [Testing and QA](prompts/testing.md) | ตรวจคุณภาพ Test, Snapshot, ข้อมูลทดสอบ และผล CI | TESTING-AUDIT.md |
-| [Feature verification (AI-generated code)](prompts/ai-code.md) | เทียบฟีเจอร์ที่ระบุไว้กับผลจริง แยก Demo และ Mock ออกจากโหมดใช้งาน | AI-CODE-AUDIT.md |
+| เซิร์ฟเวอร์จัดการคำขอและงานเบื้องหลังได้ถูกต้องไหม | [Backend](prompts/backend.md) | BACKEND-AUDIT.md |
+| โครงสร้างฐานข้อมูลและคำสั่งค้นหามีจุดที่ควรปรับไหม | [Database](prompts/database.md) | DATABASE-AUDIT.md |
+| ข้อมูลที่ API ส่งกลับตรงกับที่แอปต้องใช้ไหม | [API Contracts](prompts/api.md) | API-AUDIT.md |
+| ถ้าเพิ่มฟีเจอร์ใหม่ ต้องแก้ส่วนไหนบ้าง | [Architecture](prompts/architecture.md) | ARCHITECTURE-AUDIT.md |
+| ชุดทดสอบจับข้อผิดพลาดที่สำคัญได้จริงไหม | [Testing & QA](prompts/testing.md) | TESTING-AUDIT.md |
+| ฟีเจอร์ที่บอกว่าเสร็จแล้วทำงานได้จริงแค่ไหน | [Feature Verification](prompts/ai-code.md) | AI-CODE-AUDIT.md |
 
-### การเชื่อมต่อและบริการ
+### ธุรกิจและบริการที่เชื่อมต่อ
 
-| Prompt | ใช้เมื่อ | รายงาน |
+| อยากตรวจอะไร | เลือก Prompt | ไฟล์รายงาน |
 | --- | --- | --- |
-| [Integration](prompts/integration.md) | ติดตามงานจาก UI ถึงข้อมูลและบริการภายนอก เทียบสัญญาของ Sandbox กับหลักฐานระบบจริง | INTEGRATION-AUDIT.md |
-| [File and media management](prompts/file-media.md) | ตรวจอัปโหลด ดาวน์โหลด รูป วิดีโอ ไฟล์ตกค้าง และโควตา | FILE-MEDIA-AUDIT.md |
-| [Email and notifications](prompts/notifications.md) | ตรวจอีเมล Push และการแจ้งเตือนในแอปด้วยข้อมูลจำลอง | NOTIFICATIONS-AUDIT.md |
-| [AI-powered features](prompts/ai-features.md) | ประเมินคุณภาพคำตอบ AI แหล่งอ้างอิง RAG การตอบแบบ Streaming และการส่งต่อให้คน | AI-FEATURES-AUDIT.md |
+| ยอดเงิน ส่วนลด การคืนเงิน และสิทธิ์ผู้ใช้ถูกต้องไหม | [Business Logic](prompts/business-logic.md) | BUSINESS-LOGIC-AUDIT.md |
+| ยอดซื้อใน Analytics ตกหล่นหรือถูกนับซ้ำไหม | [Analytics](prompts/analytics.md) | ANALYTICS-AUDIT.md |
+| ข้อมูลจากหน้าจอไปถึงฐานข้อมูลและบริการอื่นครบไหม | [Integration](prompts/integration.md) | INTEGRATION-AUDIT.md |
+| อัปโหลด ดาวน์โหลด และจัดการไฟล์ได้ครบไหม | [Files & Media](prompts/file-media.md) | FILE-MEDIA-AUDIT.md |
+| อีเมลและการแจ้งเตือนส่งถูกคน ถูกเวลา และไม่ซ้ำไหม | [Notifications](prompts/notifications.md) | NOTIFICATIONS-AUDIT.md |
+| คำตอบของ AI ในเว็บถูกต้องและมีแหล่งอ้างอิงรองรับไหม | [AI Features](prompts/ai-features.md) | AI-FEATURES-AUDIT.md |
 
-### ความเชื่อมั่น ประสิทธิภาพ และการปล่อยระบบ
+### ความปลอดภัยและข้อมูลส่วนบุคคล
 
-| Prompt | ใช้เมื่อ | รายงาน |
+| อยากตรวจอะไร | เลือก Prompt | ไฟล์รายงาน |
 | --- | --- | --- |
-| [Security controls](prompts/security.md) | เทียบนโยบายกับหลักฐานมาตรการที่ได้รับอนุมัติและอายุของหลักฐาน | SECURITY-AUDIT.md |
-| [Privacy](prompts/privacy.md) | ตรวจการเก็บ ใช้ ส่งออก ลบข้อมูล และประวัติความยินยอม | PRIVACY-AUDIT.md |
-| [Performance](prompts/performance.md) | เทียบผลวัดในเครื่องกับรายงาน Load Test และข้อมูลผู้ใช้จริงแบบรวม | PERFORMANCE-AUDIT.md |
-| [Reliability and observability](prompts/reliability.md) | ตรวจเป้าหมายบริการ ระบบติดตามเหตุขัดข้อง และหลักฐานการกู้คืน | RELIABILITY-AUDIT.md |
-| [DevOps](prompts/devops.md) | ตรวจ Build, Infrastructure as Code, Canary, Blue-Green และ Rollback | DEVOPS-AUDIT.md |
-| [Infrastructure cost](prompts/cost.md) | กระทบยอดบิลกับการใช้งาน คำนวณต้นทุนต่อผู้ใช้และต่อรายการ | COST-AUDIT.md |
-| [Production readiness](prompts/production-readiness.md) | ก่อนปล่อยรุ่น ตรวจเงื่อนไขบังคับ แผนทยอยปล่อย Feature Flags และผู้อนุมัติ | PRODUCTION-READINESS.md |
-| [Post-deployment verification](prompts/post-deployment.md) | หลังปล่อยรุ่น เทียบเวอร์ชันที่ใช้งานจริง ผล Smoke Test และตัวชี้วัดก่อนและหลัง | POST-DEPLOYMENT-AUDIT.md |
+| มีหลักฐานยืนยันมาตรการป้องกันตามนโยบายครบไหม | [Security Controls](prompts/security.md) | SECURITY-AUDIT.md |
+| เว็บเก็บ ใช้ และลบข้อมูลตามที่แจ้งผู้ใช้ไว้ไหม | [Privacy](prompts/privacy.md) | PRIVACY-AUDIT.md |
 
-เกณฑ์ที่ใช้ประกอบการตรวจการเข้าถึงดูได้ที่ [W3C — WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) โดยรายงานจะแยกผลตรวจด้วยเครื่องมือออกจากผลที่ทดสอบด้วยคีย์บอร์ดและโปรแกรมอ่านหน้าจอ
+### ประสิทธิภาพและการนำเว็บขึ้นใช้งาน
 
-### เมื่อใช้รายงานจากรุ่นก่อน
+| อยากตรวจอะไร | เลือก Prompt | ไฟล์รายงาน |
+| --- | --- | --- |
+| เว็บช้าตรงไหน และมีผลวัดอะไรยืนยันบ้าง | [Performance](prompts/performance.md) | PERFORMANCE-AUDIT.md |
+| เมื่อระบบขัดข้อง ทีมจะรู้ทันและกู้คืนได้ไหม | [Reliability](prompts/reliability.md) | RELIABILITY-AUDIT.md |
+| ขั้นตอน Build, Deploy และย้อนเวอร์ชันมีจุดเสี่ยงตรงไหน | [DevOps](prompts/devops.md) | DEVOPS-AUDIT.md |
+| ค่าใช้จ่ายมาจากไหน และต้นทุนต่อผู้ใช้เท่าไร | [Infrastructure Cost](prompts/cost.md) | COST-AUDIT.md |
+| ก่อนปล่อยเวอร์ชันใหม่ ยังมีอะไรที่ต้องแก้หรือยืนยัน | [Production Readiness](prompts/production-readiness.md) | PRODUCTION-READINESS.md |
+| หลังปล่อยเวอร์ชันใหม่ เว็บช้าลงหรือเกิดข้อผิดพลาดเพิ่มไหม | [Post-Deployment](prompts/post-deployment.md) | POST-DEPLOYMENT-AUDIT.md |
 
-ไฟล์ `seo-accessibility.md` แยกเป็น `seo.md` และ `accessibility.md` แล้ว ใช้ Re-Audit กับรายงานเดิมได้โดยจับคู่ข้อกำหนดและเก็บ Finding ID เดิม หากยืนยันรายงานฐานไม่ได้ให้แสดงอัตราการแก้สำเร็จเป็น N/A
-
-## อ่านผลอย่างไร
-
-- **P0** พบปัญหาที่ยืนยันแล้วว่าขวางการปล่อยเวอร์ชัน
-- **P1** กระทบการใช้งานหลักอย่างมาก
-- **P2** มีผลต่อการใช้งานหรือการดูแลระบบ
-- **P3** รายละเอียดเล็กน้อย
-
-### ตัวอย่างรายงานย่อจากข้อมูลสมมติ
-
-ส่งเหตุการณ์ชำระเงินจำลองเดียวกันสองครั้ง ระบบต้องบันทึกยอดขายและให้สิทธิ์เรียนอย่างละหนึ่งครั้ง
-
-| Case ID | สิ่งที่ตรวจ | หลักฐาน | สถานะ |
-| --- | --- | --- | --- |
-| PAY-01 | ยอดขายเพิ่ม 1 รายการ | อ่านฐานทดสอบซ้ำ พบยอดใหม่ 1 รายการ | Pass |
-| PAY-02 | สิทธิ์เรียนเพิ่ม 1 รายการ | พบสิทธิ์ใหม่ 2 รายการ | Fail |
-| PAY-03 | เข้าเรียนได้หลังโหลดหน้าใหม่ | ไม่มีเบราว์เซอร์ในสภาพแวดล้อมทดสอบ | Blocked |
-| PAY-04 | สิทธิ์ยังถูกต้องหลัง worker ลองซ้ำ | หมดเวลาก่อนทดสอบ | Not tested |
-
-ตัวอย่างนี้สรุปผลได้ 2 จาก 4 เคส คิดเป็น **Execution coverage 50%** มี 1 เคสผ่านและ 1 เคสไม่ผ่าน ให้นับแต่ละ Case ID ครั้งเดียวแม้หลายหมวดใช้หลักฐานร่วมกัน ตัด N/A ออกจากตัวหารพร้อมอธิบายเหตุผล หากไม่มีเคสที่เกี่ยวข้องให้แสดง N/A
-
-**คะแนน Frontend และ Backend ตามเกณฑ์ v3** คิดแยกกันตามน้ำหนักของแต่ละหมวดและเคสที่กำหนดก่อนตรวจ เช่น หมวด 10 คะแนนมี 4 เคสตามตัวอย่าง จะได้ 2.5 จาก 5 คะแนนที่ตรวจได้ อีก 5 คะแนนยังไม่มีข้อสรุป เปรียบเทียบคะแนนเมื่อเกณฑ์และขอบเขตตรงกันเท่านั้น
-
-**คำตัดสินการปล่อยเวอร์ชัน** ใช้เฉพาะ Production readiness และ Full Audit ที่ประเมินการปล่อยรุ่น ถ้าพบตัวขวางที่ยืนยันแล้วให้ใช้ NOT READY ถ้าเงื่อนไขบังคับยังขาดหลักฐานให้ใช้ INSUFFICIENT EVIDENCE เมื่อผ่านเงื่อนไขบังคับครบแล้ว ใช้ READY WITH CONDITIONS หากยังมีเงื่อนไขที่ระบุชัดว่าไม่ขวางการปล่อย หรือ READY เมื่อไม่มีเงื่อนไขค้าง
-
-## ขอบเขตและหลักฐาน
-
-ตรวจในสภาพแวดล้อมแยกด้วยข้อมูลจำลอง ห้ามแก้แอป Deploy หรือเรียกบริการจริง การตรวจ Security controls, Post-deployment และ Infrastructure cost ใช้เฉพาะเอกสารหรือข้อมูลที่อนุญาตและปกปิดข้อมูลอ่อนไหวแล้ว เช่น รายงานการประเมิน ผลตรวจหลังปล่อย และใบแจ้งค่าบริการ ตรวจรายงานก่อนเผยแพร่ทุกครั้ง
-
-โดยปกติ Agent จะบันทึกรายงาน Markdown เท่านั้นและตั้งชื่อใหม่เมื่อมีไฟล์เดิม ถ้าต้องการเก็บหลักฐานประกอบ ให้ระบุโฟลเดอร์ที่อนุญาต ยกเว้น Quick Audit ที่เขียนเฉพาะรายงาน หากเขียนไฟล์ไม่ได้ Agent จะตอบในแชต
-
-## สำหรับผู้ดูแลชุดคำสั่ง
-
-แก้ [กติกากลางและรูปแบบงานตรวจ](src/shared.md) หรือ [คำสั่งเฉพาะหมวด](src/modules.md) แล้วใช้ Node.js สร้างไฟล์ใน `prompts/` ด้วย [สคริปต์นี้](scripts/build.mjs) โดยไม่ต้องลงแพ็กเกจเพิ่ม
-
-```sh
-node scripts/build.mjs
-node scripts/build.mjs --check
-```
-
-หัวข้อที่ใช้ร่วมกันเขียนแบบ `### DB03 = BE21` เพื่ออ้างถึงหัวข้อที่ประกาศไว้ก่อนหน้า ไฟล์เฉพาะหมวดจะแสดงเนื้อหาเต็ม ส่วน Full Audit จะแสดง `DB03 → BE21` เพื่อใช้คำสั่งเดียวกันในบริบทของ Database การนำผลตรวจมาใช้ซ้ำทำได้เมื่อเงื่อนไขและหลักฐานตรงกันเท่านั้น
-
-คำสั่ง `--check` ตรวจไฟล์ที่สร้างไว้ รวมถึงลิงก์และชื่อรายงานทั้ง 28 รายการใน README โดยไม่เขียนไฟล์ ให้ commit ต้นฉบับพร้อมไฟล์ที่สร้างใหม่เสมอ
+สำหรับ **Security Controls**, **Infrastructure Cost** และ **Post-Deployment** ให้เตรียมรายงานหรือเอกสารที่ปกปิดข้อมูลลับแล้ว AI จะตรวจจากหลักฐานที่ให้เท่านั้น
