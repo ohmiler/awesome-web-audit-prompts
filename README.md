@@ -2,78 +2,91 @@
 
 **28 Prompts** โดย MilerDev สำหรับให้ AI ตรวจเว็บและสรุปผลเป็นภาษาไทย พร้อมหลักฐานและคำแนะนำว่าควรแก้อะไรก่อน
 
-## เริ่มจากตัวไหนดี
+## เริ่มจากตรงไหนดี
 
-| อยากตรวจอะไร | เลือก Prompt | ไฟล์รายงาน |
+| เลือกวิธีตรวจ | Prompt | ไฟล์รายงาน |
 | --- | --- | --- |
-| ตรวจเว็บครั้งแรก หรืออยากดูภาพรวมทั้งระบบ | [Full Audit](prompts/full-audit.md) | WEB-AUDIT.md |
-| เพิ่งแก้โค้ด อยากรู้ว่ากระทบส่วนไหนบ้าง | [Quick Audit](prompts/quick-audit.md) | QUICK-AUDIT.md |
-| แก้บั๊กแล้ว อยากเทียบผลกับรายงานเดิม | [Re-Audit](prompts/re-audit.md) | RE-AUDIT.md |
-
-ถ้ายังไม่แน่ใจ ให้เริ่มจาก **Full Audit** ไฟล์เดียว AI จะสำรวจฟีเจอร์ของเว็บและเลือกหมวดที่เกี่ยวข้องให้
+| ตรวจทั้งเว็บในครั้งเดียว ให้ AI เลือกหมวดที่เกี่ยวข้อง | [Full Audit](prompts/full-audit.md) | WEB-AUDIT.md |
+| ตรวจทีละเรื่องตามลำดับ | [เริ่มที่ขั้นที่ 1](#audit-order) | แยกตามหมวด |
+| ระหว่างพัฒนา เพิ่งแก้โค้ดและอยากดูผลกระทบ | [Quick Audit](prompts/quick-audit.md) | QUICK-AUDIT.md |
+| หลังแก้บั๊ก อยากยืนยันผลเทียบกับรายงานเดิม | [Re-Audit](prompts/re-audit.md) | RE-AUDIT.md |
 
 ## วิธีใช้
 
 1. เปิดโปรเจกต์เว็บไซต์ของคุณใน Claude Code, Codex หรือ Cursor
 2. คลิกชื่อ Prompt ในตาราง แล้วกด **Copy** ที่มุมกรอบโค้ด
-3. วางในแชตของ AI ถ้าใช้ Re-Audit ให้ระบุชื่อไฟล์รายงานเดิมด้วย แล้วกดส่ง
+3. วางในแชตของ AI ถ้าใช้ Re-Audit ให้ใส่ชื่อไฟล์รายงานเดิมต่อท้าย แล้วกดส่ง
 
 ถ้าอยากเน้นจุดใดเป็นพิเศษ ให้พิมพ์ต่อท้าย Prompt เช่น
 
 > เว็บนี้ขายคอร์สออนไลน์ ช่วยตรวจตั้งแต่ชำระเงินจนเข้าเรียน ถ้าผู้ใช้รีเฟรชหน้ายืนยัน ต้องไม่บันทึกยอดขายหรือให้สิทธิ์เรียนซ้ำ ใช้การชำระเงินจำลองเท่านั้น
 
-ชุดคำสั่งนี้ใช้ตรวจและรายงานผล โดยไม่แก้โค้ดหรือ Deploy เว็บ หากพบ **Blocked** หรือ **Not tested** แปลว่ายังยืนยันผลส่วนนั้นไม่ได้
+<a name="audit-order"></a>
 
-## เลือกตรวจเฉพาะเรื่องได้ 25 หมวด
+## ลำดับแนะนำสำหรับการตรวจ 25 หมวด
 
-### หน้าจอและการใช้งาน
+ใช้ทีละ Prompt ตาม 7 ขั้นตอนด้านล่าง **ข้ามหมวดที่ไม่เกี่ยวข้องกับเว็บของคุณได้** หากพบปัญหาสำคัญ แนะนำให้แก้ไขแล้วใช้ **Re-Audit** ตรวจซ้ำก่อนไปขั้นถัดไป
 
-| อยากตรวจอะไร | เลือก Prompt | ไฟล์รายงาน |
-| --- | --- | --- |
-| หน้าจอแสดงผลและใช้งานได้ดีทั้งมือถือและคอมพิวเตอร์ไหม | [Frontend](prompts/frontend.md) | FRONTEND-AUDIT.md |
-| ใช้คีย์บอร์ดหรือโปรแกรมอ่านหน้าจอทำงานจนจบได้ไหม | [Accessibility](prompts/accessibility.md) | ACCESSIBILITY-AUDIT.md |
-| มีอะไรทำให้ Google ค้นหาหน้าเว็บที่ต้องการไม่เจอ | [SEO](prompts/seo.md) | SEO-AUDIT.md |
-| เปลี่ยนภาษาแล้วข้อความ วันที่ และสกุลเงินถูกต้องไหม | [Localization](prompts/i18n.md) | I18N-AUDIT.md |
-| เน็ตหลุดแล้วกลับมาใช้งานต่อได้ไหม | [PWA & Offline](prompts/pwa.md) | PWA-AUDIT.md |
+### ขั้นที่ 1 ตรวจความถูกต้องของระบบ
 
-### โค้ดและข้อมูล
+| ลำดับ | Prompt | ตรวจอะไร | ไฟล์รายงาน |
+| ---: | --- | --- | --- |
+| 1 | [Feature Verification](prompts/ai-code.md) | ฟีเจอร์ที่ระบุว่าเสร็จแล้ว ใช้งานได้จริงครบทุกขั้นตอนไหม | AI-CODE-AUDIT.md |
+| 2 | [Business Logic](prompts/business-logic.md) | ยอดเงิน ส่วนลด การคืนเงิน และสิทธิ์ผู้ใช้ถูกต้องไหม | BUSINESS-LOGIC-AUDIT.md |
+| 3 | [Architecture](prompts/architecture.md) | โค้ดแต่ละส่วนเชื่อมกันอย่างไร ถ้าแก้จุดหนึ่งจะกระทบอะไรบ้าง | ARCHITECTURE-AUDIT.md |
 
-| อยากตรวจอะไร | เลือก Prompt | ไฟล์รายงาน |
-| --- | --- | --- |
-| เซิร์ฟเวอร์จัดการคำขอและงานเบื้องหลังได้ถูกต้องไหม | [Backend](prompts/backend.md) | BACKEND-AUDIT.md |
-| โครงสร้างฐานข้อมูลและคำสั่งค้นหามีจุดที่ควรปรับไหม | [Database](prompts/database.md) | DATABASE-AUDIT.md |
-| ข้อมูลที่ API ส่งกลับตรงกับที่แอปต้องใช้ไหม | [API Contracts](prompts/api.md) | API-AUDIT.md |
-| ถ้าเพิ่มฟีเจอร์ใหม่ ต้องแก้ส่วนไหนบ้าง | [Architecture](prompts/architecture.md) | ARCHITECTURE-AUDIT.md |
-| ชุดทดสอบจับข้อผิดพลาดที่สำคัญได้จริงไหม | [Testing & QA](prompts/testing.md) | TESTING-AUDIT.md |
-| ฟีเจอร์ที่บอกว่าเสร็จแล้วทำงานได้จริงแค่ไหน | [Feature Verification](prompts/ai-code.md) | AI-CODE-AUDIT.md |
+### ขั้นที่ 2 ตรวจโค้ดและโครงสร้างข้อมูล
 
-### ธุรกิจและบริการที่เชื่อมต่อ
+| ลำดับ | Prompt | ตรวจอะไร | ไฟล์รายงาน |
+| ---: | --- | --- | --- |
+| 4 | [Frontend](prompts/frontend.md) | หน้าจอแสดงผลและใช้งานได้ดีทั้งมือถือและคอมพิวเตอร์ไหม | FRONTEND-AUDIT.md |
+| 5 | [Backend](prompts/backend.md) | เซิร์ฟเวอร์จัดการคำขอและงานเบื้องหลังได้ถูกต้องไหม | BACKEND-AUDIT.md |
+| 6 | [Database](prompts/database.md) | โครงสร้างฐานข้อมูลและคำสั่งค้นหามีจุดที่ควรปรับไหม | DATABASE-AUDIT.md |
+| 7 | [API Contracts](prompts/api.md) | ข้อมูลที่ API ส่งกลับตรงกับที่แอปต้องใช้ไหม | API-AUDIT.md |
+| 8 | [Integration](prompts/integration.md) | ข้อมูลจากหน้าจอไปถึงฐานข้อมูลและบริการอื่นครบไหม | INTEGRATION-AUDIT.md |
 
-| อยากตรวจอะไร | เลือก Prompt | ไฟล์รายงาน |
-| --- | --- | --- |
-| ยอดเงิน ส่วนลด การคืนเงิน และสิทธิ์ผู้ใช้ถูกต้องไหม | [Business Logic](prompts/business-logic.md) | BUSINESS-LOGIC-AUDIT.md |
-| ยอดซื้อใน Analytics ตกหล่นหรือถูกนับซ้ำไหม | [Analytics](prompts/analytics.md) | ANALYTICS-AUDIT.md |
-| ข้อมูลจากหน้าจอไปถึงฐานข้อมูลและบริการอื่นครบไหม | [Integration](prompts/integration.md) | INTEGRATION-AUDIT.md |
-| อัปโหลด ดาวน์โหลด และจัดการไฟล์ได้ครบไหม | [Files & Media](prompts/file-media.md) | FILE-MEDIA-AUDIT.md |
-| อีเมลและการแจ้งเตือนส่งถูกคน ถูกเวลา และไม่ซ้ำไหม | [Notifications](prompts/notifications.md) | NOTIFICATIONS-AUDIT.md |
-| คำตอบของ AI ในเว็บถูกต้องและมีแหล่งอ้างอิงรองรับไหม | [AI Features](prompts/ai-features.md) | AI-FEATURES-AUDIT.md |
+### ขั้นที่ 3 ตรวจประสบการณ์ผู้ใช้
 
-### ความปลอดภัยและข้อมูลส่วนบุคคล
+| ลำดับ | Prompt | ตรวจอะไร | ไฟล์รายงาน |
+| ---: | --- | --- | --- |
+| 9 | [Accessibility](prompts/accessibility.md) | ใช้คีย์บอร์ดหรือโปรแกรมอ่านหน้าจอทำงานจนจบได้ไหม | ACCESSIBILITY-AUDIT.md |
+| 10 | [Internationalization & Localization](prompts/i18n.md) | สลับภาษาแล้วข้อความ วันที่ เขตเวลา และสกุลเงินถูกต้องไหม | I18N-AUDIT.md |
+| 11 | [SEO](prompts/seo.md) | มีอะไรทำให้ Google ค้นหาหน้าเว็บที่ต้องการไม่เจอ | SEO-AUDIT.md |
+| 12 | [PWA & Offline](prompts/pwa.md) | เน็ตหลุดแล้วกลับมาใช้งานต่อได้ไหม | PWA-AUDIT.md |
 
-| อยากตรวจอะไร | เลือก Prompt | ไฟล์รายงาน |
-| --- | --- | --- |
-| มีหลักฐานยืนยันมาตรการป้องกันตามนโยบายครบไหม | [Security Controls](prompts/security.md) | SECURITY-AUDIT.md |
-| เว็บเก็บ ใช้ และลบข้อมูลตามที่แจ้งผู้ใช้ไว้ไหม | [Privacy](prompts/privacy.md) | PRIVACY-AUDIT.md |
+### ขั้นที่ 4 ตรวจฟีเจอร์เฉพาะทาง
 
-### ประสิทธิภาพและการนำเว็บขึ้นใช้งาน
+| ลำดับ | Prompt | ตรวจอะไร | ไฟล์รายงาน |
+| ---: | --- | --- | --- |
+| 13 | [Files & Media](prompts/file-media.md) | อัปโหลด ดาวน์โหลด และจัดการไฟล์ได้ครบไหม | FILE-MEDIA-AUDIT.md |
+| 14 | [Email & Notifications](prompts/notifications.md) | อีเมลและการแจ้งเตือนส่งถูกคน ถูกเวลา และไม่ซ้ำไหม | NOTIFICATIONS-AUDIT.md |
+| 15 | [Analytics & Tracking](prompts/analytics.md) | ยอดซื้อใน Analytics ตกหล่นหรือถูกนับซ้ำไหม | ANALYTICS-AUDIT.md |
+| 16 | [AI Features](prompts/ai-features.md) | คำตอบของ AI ในเว็บถูกต้องและมีแหล่งอ้างอิงรองรับไหม | AI-FEATURES-AUDIT.md |
 
-| อยากตรวจอะไร | เลือก Prompt | ไฟล์รายงาน |
-| --- | --- | --- |
-| เว็บช้าตรงไหน และมีผลวัดอะไรยืนยันบ้าง | [Performance](prompts/performance.md) | PERFORMANCE-AUDIT.md |
-| เมื่อระบบขัดข้อง ทีมจะรู้ทันและกู้คืนได้ไหม | [Reliability](prompts/reliability.md) | RELIABILITY-AUDIT.md |
-| ขั้นตอน Build, Deploy และย้อนเวอร์ชันมีจุดเสี่ยงตรงไหน | [DevOps](prompts/devops.md) | DEVOPS-AUDIT.md |
-| ค่าใช้จ่ายมาจากไหน และต้นทุนต่อผู้ใช้เท่าไร | [Infrastructure Cost](prompts/cost.md) | COST-AUDIT.md |
-| ก่อนปล่อยเวอร์ชันใหม่ ยังมีอะไรที่ต้องแก้หรือยืนยัน | [Production Readiness](prompts/production-readiness.md) | PRODUCTION-READINESS.md |
-| หลังปล่อยเวอร์ชันใหม่ เว็บช้าลงหรือเกิดข้อผิดพลาดเพิ่มไหม | [Post-Deployment](prompts/post-deployment.md) | POST-DEPLOYMENT-AUDIT.md |
+### ขั้นที่ 5 ตรวจความปลอดภัยและคุณภาพ
+
+| ลำดับ | Prompt | ตรวจอะไร | ไฟล์รายงาน |
+| ---: | --- | --- | --- |
+| 17 | [Security Controls](prompts/security.md) | มีหลักฐานยืนยันมาตรการป้องกันตามนโยบายครบไหม | SECURITY-AUDIT.md |
+| 18 | [Privacy](prompts/privacy.md) | เว็บเก็บ ใช้ และลบข้อมูลตามที่แจ้งผู้ใช้ไว้ไหม | PRIVACY-AUDIT.md |
+| 19 | [Testing & QA](prompts/testing.md) | ชุดทดสอบจับข้อผิดพลาดที่สำคัญได้จริงไหม | TESTING-AUDIT.md |
+| 20 | [Performance](prompts/performance.md) | เว็บช้าตรงไหน และมีผลวัดอะไรยืนยันบ้าง | PERFORMANCE-AUDIT.md |
+
+### ขั้นที่ 6 ตรวจความพร้อมก่อนเปิดใช้งาน
+
+| ลำดับ | Prompt | ตรวจอะไร | ไฟล์รายงาน |
+| ---: | --- | --- | --- |
+| 21 | [Reliability & Observability](prompts/reliability.md) | เมื่อระบบขัดข้อง ทีมจะรู้ทันและกู้คืนได้ไหม | RELIABILITY-AUDIT.md |
+| 22 | [DevOps](prompts/devops.md) | ขั้นตอน Build, Deploy และย้อนเวอร์ชันมีจุดเสี่ยงตรงไหน | DEVOPS-AUDIT.md |
+| 23 | [Infrastructure Cost](prompts/cost.md) | ค่าใช้จ่ายมาจากไหน และต้นทุนต่อผู้ใช้เท่าไร | COST-AUDIT.md |
+| 24 | [Production Readiness](prompts/production-readiness.md) | ยังมีปัญหาหรือผลตรวจที่ต้องยืนยันก่อนปล่อยเวอร์ชันนี้ไหม | PRODUCTION-READINESS.md |
+
+### ขั้นที่ 7 ตรวจหลังเปิดใช้งานจริง
+
+| ลำดับ | Prompt | ตรวจอะไร | ไฟล์รายงาน |
+| ---: | --- | --- | --- |
+| 25 | [Post-Deployment](prompts/post-deployment.md) | เวอร์ชันที่ปล่อยตรงกับที่ทดสอบไหม เว็บช้าลงหรือมีข้อผิดพลาดเพิ่มไหม | POST-DEPLOYMENT-AUDIT.md |
 
 สำหรับ **Security Controls**, **Infrastructure Cost** และ **Post-Deployment** ให้เตรียมรายงานหรือเอกสารที่ปกปิดข้อมูลลับแล้ว AI จะตรวจจากหลักฐานที่ให้เท่านั้น
+
+ชุดคำสั่งนี้ใช้ตรวจและรายงานผล โดยไม่แก้โค้ดหรือ Deploy เว็บ หากพบ **Blocked** หรือ **Not tested** แปลว่ายังยืนยันผลส่วนนั้นไม่ได้
