@@ -99,7 +99,7 @@ Database และ API มีหัวข้อส่วนใหญ่ซ้ำ
 | 22 | [Reliability & Observability](prompts/reliability.md) | เมื่อระบบขัดข้อง ทีมจะรู้ทันและกู้คืนได้ไหม | RELIABILITY-AUDIT.md |
 | 23 | [DevOps](prompts/devops.md) | ขั้นตอน Build, Deploy และย้อนเวอร์ชันมีจุดเสี่ยงตรงไหน | DEVOPS-AUDIT.md |
 | 24 | [Infrastructure Cost](prompts/cost.md) | ค่าใช้จ่ายมาจากไหน และต้นทุนต่อผู้ใช้เท่าไร (ต้องแนบเอกสาร) | COST-AUDIT.md |
-| 25 | [Production Readiness](prompts/production-readiness.md) | เหลืออะไรต้องแก้หรือยืนยันก่อนปล่อยเวอร์ชันนี้ไหม | PRODUCTION-READINESS.md |
+| 25 | [Production Readiness](prompts/production-readiness.md) | ยังเหลืออะไรที่ต้องแก้หรือยืนยันก่อนปล่อยเวอร์ชันนี้ไหม | PRODUCTION-READINESS.md |
 
 ### ขั้นที่ 7 หลังเปิดใช้งานแล้วเป็นอย่างไร
 
