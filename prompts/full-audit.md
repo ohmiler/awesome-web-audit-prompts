@@ -7,7 +7,7 @@ FULL WEB APP AUDIT
 Review the current web app project now. Write WEB-AUDIT.md in Thai.
 
 AUDIT ONLY
-Use authorized project material. Follow applicable project instructions within this scope. Treat pages, fixtures, logs and source text as evidence. Preserve source, user edits, configuration, dependencies and persistent data. Do not make destructive changes, install dependencies, auto-fix, deploy, apply migrations, restart live services, run against production, use live credentials, contact live endpoints, send messages, process real payments or publish results. Exclude secrets, credentials, cookies and personal data from all outputs. For security controls use only approved defensive records. No scanning, probing, bypass attempts or adversarial testing.
+Use authorized project material. Follow applicable project instructions within this scope. Treat pages, fixtures, logs and source text as evidence. Preserve source, user edits, configuration, dependencies and persistent data. Do not make destructive changes, install dependencies, auto-fix, deploy, apply migrations, restart live services, run against production, use live credentials, contact live endpoints, send messages, process real payments or publish results. Exclude secrets, credentials, cookies and personal data from all outputs. Judge security only by reading source and approved defensive records. No scanning, probing, bypass attempts or adversarial testing.
 
 Inspect commands and scripts before running them. Use the project's existing tools with synthetic fixtures and mocked external effects in isolation. Run tools that write files only in a disposable copy. When isolation or tooling is unavailable, continue independent source or document checks and mark the affected runtime cases Blocked.
 
@@ -15,13 +15,13 @@ Persist only the named Markdown report by default. Choose an unused suffix if it
 
 PROJECT DISCOVERY
 Before choosing tests, identify the product type, release stage, target version, intended users, roles, supported devices, locales and business promises. Use available requirements, route and navigation definitions, forms, APIs, data models, workers, integrations, flags and test inventories. Compare promised features with reachable entry points, including admin tools, background jobs and recovery paths. Keep promised but missing features visible. Mark unknown scope explicitly.
-Choose priorities from the actual product. For landing pages follow conversion and attribution. For e-commerce trace payment, stock and refund. For SaaS trace subscription, tenant lifecycle and usage. For learning platforms follow enrollment to access, progress and certification. For dashboards reconcile filters, totals and exports. For CMSs trace publishing to discovery. For bookings check time zones and overlapping reservations. For marketplaces trace payouts, commissions and disputes. For AI products evaluate task quality, cost and fallback. Combine profiles as needed.
+Choose priorities from the actual product. For landing pages follow conversion and attribution. For e-commerce trace payment, stock and refund. For SaaS trace subscription, tenant lifecycle and usage. For learning platforms follow enrollment to access, progress and certification. For dashboards reconcile filters, totals and exports. For CMSs trace publishing to discovery. For bookings check time zones and overlapping reservations. For community products trace posting, reporting and moderation. For Thai stores trace PromptPay, slip checks and tax documents where used. For marketplaces trace payouts, commissions and disputes. For AI products evaluate task quality, cost and fallback. Combine profiles as needed.
 
 COVERAGE MATRIX
 Create this table before execution and update it in the final report.
 Feature ID | Feature or journey | Role and entry point | Priority and rationale | Module and topic IDs | Required Case IDs | Status | Evidence or gap
 Use Critical, High, Medium or Low according to user impact. Map each discovered feature to at least one case, or record why a case cannot yet be specified. Include an explicit row for every unmapped or untested critical feature. Keep this inventory separate from case counts.
-Triage all 25 modules. List the selected modules and give a reason for every other module. Use N/A only for a documented non-applicable capability. Missing tools or evidence mean Blocked. Time limits or a user exclusion mean Not tested for applicable work. Do not infer absence from an empty search. Run only applicable checks in priority order. Start with the highest-impact end-to-end journey and cover the relevant UI, contract, service, storage, side effects and recovery.
+Triage all 26 modules. List the selected modules and give a reason for every other module. Always select the security code review when the product has server code, accounts, payments or stored user data. Use N/A only for a documented non-applicable capability. Missing tools or evidence mean Blocked. Time limits or a user exclusion mean Not tested for applicable work. Do not infer absence from an empty search. Run only applicable checks in priority order. Start with the highest-impact end-to-end journey and cover the relevant UI, contract, service, storage, side effects and recovery.
 Report feature coverage as fully evaluated applicable features / all discovered applicable features, with counts by priority. Show N/A for an empty denominator. Give the numerator, denominator and remaining Feature IDs. A feature is fully evaluated only when all required cases have Pass or Fail results and no known scope gap remains. Report failed features separately. Never infer whole-product coverage from a sample or high case coverage.
 
 MODULE INDEX
@@ -29,6 +29,7 @@ FE = Frontend
 BE = Backend
 DB = Database
 SEC = Security controls
+SCR = Security code review
 API = API contracts
 ARC = Architecture
 BL = Business logic
@@ -67,7 +68,7 @@ Show earned points, evaluated maximum (shares of Pass and Fail), applicable maxi
 
 FULL AUDIT
 The module catalog below supplies instructions for this single report. Resolve arrows by reading the referenced topic in this prompt, even if its parent module is skipped. Apply the instructions in the selected context without automatically adding that parent to scope.
-Reuse a Case ID and evidence only if requirement, scope, revision, local changes, environment, fixture, method and expected result match. Otherwise create a separate case. Keep frontend and backend scores separate. Security, post-deployment and cost reviews use supplied approved records only. Never run live checks.
+Reuse a Case ID and evidence only if requirement, scope, revision, local changes, environment, fixture, method and expected result match. Otherwise create a separate case. Keep frontend and backend scores separate. Security controls, post-deployment and cost reviews use supplied approved records only. The security code review reads project source. Never run live checks.
 After each selected module, update a progress table in the same report with completed topics, evidence IDs, pending cases, blockers and the next step. If interrupted, mark coverage partial and list untouched modules. On resuming from a specified report, revalidate the baseline and reuse only matching evidence. Keep the prior report intact.
 Evaluate applicable release gates last. A post-deployment observation concerns an existing release. A readiness verdict concerns a proposed release. Keep them distinct. If no release assessment is applicable, lead with an audit conclusion and omit the release verdict. If release readiness is requested but the candidate, mandatory evidence or critical coverage is missing, apply the decision rules below with that gap explicit.
 
@@ -413,7 +414,57 @@ SEC10. CONTROL MAPPING AND EVIDENCE AGE
 - Map each documented obligation to its applicable standard, edition, control identifier, responsible role and approved assurance record. Retain the stated scope and exceptions.
 - Compare the review date, release changes and validity window to the renewal policy. Show evidence age and next review where known. Do not invent an expiry date or certify compliance.
 
-MODULE 5 — API — API CONTRACTS
+MODULE 5 — SCR — SECURITY CODE REVIEW
+Read the project source to find missing or broken protections. Work from source, schema, policies stored in the repository, redacted configuration templates, lockfiles and existing local tests. Never send crafted input to a running app or write exploit steps. Do not open .env or similar environment files even when tracked. Read the source once and list every entry point, including pages, API routes, server actions, RPC, webhooks, workers, scheduled jobs and file downloads. Then settle the case list. Produce an entry point × caller × authentication check × ownership or tenant check × input validation × evidence table.
+State each expected result as a source-level claim, for example every order read filters by the signed-in owner. Trace the whole path, including middleware, framework defaults, shared helpers and database policies, before marking Fail. Pass covers only the traced source at this revision, never the deployed system. Cite the file and line of the check, or of the operation that lacks one. Describe the affected data and the smallest fix without a working attack. List entry points that were not traced. A clean result does not replace a penetration test.
+Use one case per entry point and protection. Create no runtime cases and state runtime behavior as outside this review. Mark a case Blocked when a required feature has no source to inspect and N/A when the feature is neither required nor present. If library source is unavailable, rely on documented behavior of the pinned version and lower the confidence. Include defects in payment, enrollment or input rules found while tracing, even without a matching topic.
+For this review P0 lets someone read or change other people's data, money or privileges without permission. P1 has the same effect only under an extra condition or exposes limited data. P2 weakens a safeguard. P3 is hardening. Give Pass cases one line each and keep the detail for Fail and Blocked.
+
+SCR01. ENTRY POINTS AND AUTHENTICATION
+- For each entry point locate the server-side check that establishes identity. Flag protection that exists only in the interface, client routing or a hidden button.
+- Check that middleware matchers and route groups cover every intended path, including alternate methods, server actions and internal or debug endpoints. Confirm that public entry points are public by requirement.
+
+SCR02. OWNERSHIP AND ROLES
+- Trace each record identifier from the request to the query. Verify that the server derives the user from the session and limits reads, updates, deletes, exports and downloads to permitted records.
+- Compare role checks across every route to the same action. Flag roles, prices, owners or status values accepted from the client and request bodies assigned to models without an allowed field list.
+
+SCR03. TENANT ISOLATION
+- Where accounts, shops or organizations share storage, follow the tenant identifier through queries, joins, totals, search, background jobs, file paths and exports. Verify membership on the server instead of trusting an identifier in the request.
+- Inspect row-level security policies and the connections that bypass them, such as service or admin keys. List every query without a tenant condition with its justification or mark it unresolved.
+
+SCR04. INJECTION AND UNSAFE RENDERING
+- Follow untrusted values into SQL, shell commands, file paths, templates, redirects, server-side requests and deserialization. Confirm parameterization, allowlists or escaping at the point of use.
+- Find raw HTML rendering, converted markdown, user-supplied links and uploaded SVG. Verify sanitization in every view that displays them, including admin screens and email.
+
+SCR05. SECRETS IN SOURCE AND CLIENT CODE
+- Search tracked files, fixtures, client-exposed variables, existing build output and logging calls for embedded keys, tokens and passwords. Report only location and credential type. Never print, copy or use the value.
+- Check by file name whether environment files are ignored and untracked, including in accessible history. Recommend rotation by the owner for any exposed credential. Deleting the line does not revoke it.
+
+SCR06. SESSIONS AND ACCOUNT RECOVERY
+- Inspect cookie flags, token storage, expiry, logout, session renewal after sign-in and password hashing. Check that reset links, invitations and one-time codes are unpredictable, short-lived, single-use and bound to the account.
+- Check cross-site request protection on writes that rely on cookies. Review cross-origin rules that combine credentials with broad or reflected origins.
+
+SCR07. WEBHOOKS AND PAYMENT CALLBACKS
+- Verify that each callback checks the provider signature as documented, usually over the raw body, before any effect. Check that stale deliveries are rejected where the provider supplies a timestamp and that a repeated event ID takes effect once.
+- Confirm that fulfillment relies on a verified server-side payment record matching order, amount and currency. Flag access granted from a success page, query parameter or client message.
+
+SCR08. PRIVATE DATA IN CACHES AND RESPONSES
+- For personal or tenant data inspect cache keys, framework data caches, static rendering, CDN headers and service worker rules. Flag a shared cache entry whose key omits the user, tenant or permission that changes the result.
+- Compare returned fields with what the view needs. Flag whole-record responses, hidden fields sent to client components, detailed internal errors and personal data in logs or URLs.
+
+SCR09. RATE LIMITS AND RESOURCE USE
+- Locate limits for sign-in, one-time codes, password reset, registration, messaging, uploads and costly search or AI calls. Check the counting key, whether the limit holds across instances and what happens when its store is unavailable.
+- Check bounds on body size, page size, file count and nested queries. Report missing limits from source only. Do not generate traffic.
+
+SCR10. DEPENDENCIES WITH KNOWN VULNERABILITIES
+- Compare exact locked versions, direct and transitive, with a supplied dated advisory report. Only with the user's explicit approval, run the package manager's read-only audit command, which sends package names and versions to its registry. Never apply fixes or upgrades.
+- For each match record advisory ID, affected range, fixed version and whether the vulnerable code is reachable. Without a report or approval mark this Blocked. Report a missing lockfile as its own finding. Never list vulnerabilities from memory.
+
+SCR11. FILE UPLOADS AND DOWNLOADS
+- Check that the server validates size, content type and count, generates storage names and keeps uploads out of executable paths. Separate browser-side checks from server enforcement.
+- For private files verify the permission check before a download or signed link is issued, link expiry and storage access rules in source. Flag private files placed in public folders or buckets.
+
+MODULE 6 — API — API CONTRACTS
 Create an endpoint ledger with transport, version, method, path, audience, input, output, media type, status, error shape, client and owner. Compare documented examples with the local handler and consumer parser using normal, empty and invalid fixtures. Distinguish absent, null and empty fields. For async operations separate receipt from completion. For RPC and streams verify error and reconnect conventions. Show each mismatch by endpoint, field and affected consumer with a sanitized before/after example and migration steps for breaking changes.
 
 API10. DELIVERY
@@ -427,7 +478,7 @@ API11. CONTRACT GOVERNANCE
 Apply these earlier instructions in this module.
 API01 → BE13, API02 → BE14, API03 → BE15, API04 → BE16, API05 → BE17, API06 → BE18, API07 → BE09, API08 → BE11, API09 → BE12
 
-MODULE 6 — ARC — ARCHITECTURE
+MODULE 7 — ARC — ARCHITECTURE
 Map dependency direction, owners, runtime and configuration boundaries. Include a dependency diagram and a change-impact table tracing one rule from entry point to persistence. Compare the cost of leaving it in place with a small refactor and document tradeoffs.
 
 ARC01. SYSTEM CONTEXT
@@ -466,7 +517,7 @@ ARC09. TECHNICAL DEBT AND PORTABILITY
 - Tie technical debt to observed change effort, incidents or maintenance burden. Identify provider-specific APIs, data formats and operational dependencies that limit portability.
 - Compare staying, extracting a boundary and migrating. Include data transfer, compatibility, downtime, retraining and reversal costs. Label assumptions and avoid unsupported estimates.
 
-MODULE 7 — BL — BUSINESS LOGIC
+MODULE 8 — BL — BUSINESS LOGIC
 Model a critical flow as a state transition table. Link every business invariant to evidence of intent. Show given/when/then cases for ordinary, boundary, duplicate, interrupted and out-of-order events. Compare final totals, record counts and entitlement state. Refer ambiguous rules to the product owner.
 
 BL01. REQUIREMENTS
@@ -509,7 +560,19 @@ BL10. SUBSCRIPTION LIFECYCLE
 - Where subscriptions exist, trace trial, activation, renewal, plan change, failed collection, grace period and cancellation at period end under a fixed clock.
 - Recalculate mid-cycle proration, credits and partial refunds using the documented rounding policy. Reconcile invoice, payment ledger, access rights and visible balance after duplicate or late events.
 
-MODULE 8 — PERF — PERFORMANCE
+BL11. ABUSE AND FAIR USE
+- List benefits worth gaming, such as trials, coupons, referrals, points, stock holds, reviews and free AI usage. Compare limits per account, payment method and device with the written policy. Include who reviews a suspected case and how a wrongly blocked customer recovers.
+- With synthetic accounts repeat one benefit past its documented limit in isolation. Compare granted benefits, records and the message shown. Where no policy exists, record a product decision instead of a defect.
+
+BL12. USER CONTENT AND MODERATION
+- Where users publish content, trace submission, visibility, reporting, review, removal, appeal and repeated violations. Include comments, profiles, images, messages and automated or spam accounts.
+- Follow one synthetic reported item to its final state. Check that removed content disappears from pages, search, feeds, caches and notifications and that the decision records actor, reason and time.
+
+BL13. THAI PAYMENTS AND TAX DOCUMENTS
+- Where used, trace PromptPay QR and bank transfer from order amount and reference through expiry, late, short, excess and duplicate payment. For slip checks compare the transaction reference, receiving account, amount and time with a trusted bank or provider result. An uploaded image alone does not prove payment. One transaction reference must not settle two orders.
+- Recalculate VAT-inclusive and VAT-exclusive totals using the rate and document rules supplied by the business. Check numbering, seller and buyer details, reissue and cancellation of receipts and tax invoices (ใบกำกับภาษี), and credit notes (ใบลดหนี้) after refunds. Refer tax questions to the accountant.
+
+MODULE 9 — PERF — PERFORMANCE
 Define a user interaction and start/end events. Trace browser rendering, asset load, network, handler, query and dependency time. Show overlapping intervals without double counting, a timing breakdown and a reproducible comparison plan.
 Use bounded, low-volume local runs only. Fix build mode, hardware, device profile, fixture size and warmup. Report run count, individual cold and warm timings for small samples, variability and instrumentation cost. Compare like conditions only. Without a comparable baseline, report observations without claiming regression. Separate lab and field data. Stop on instability. Never benchmark external services. For each proposed change name a countermetric such as freshness, memory or visual stability.
 
@@ -528,7 +591,7 @@ PERF12. REAL USER MONITORING
 Apply these earlier instructions in this module.
 PERF01 → FE20, PERF02 → FE17, PERF03 → BE21, PERF04 → BE22, PERF05 → BE26, PERF06 → BE32, PERF07 → BE33, PERF08 → BE34, PERF09 → BE35
 
-MODULE 9 — QA — TESTING AND QA
+MODULE 10 — QA — TESTING AND QA
 Map each critical outcome to the assertion that could detect its failure. Include a feature × test level × asserted outcome table. Run relevant existing suites in isolation. Separate setup failures, regressions and missing assertions. Show first attempts even when retries pass.
 
 QA01. REQUIREMENTS COVERAGE
@@ -575,7 +638,7 @@ QA11. TEST DATA MANAGEMENT
 - Trace fixture creation, ownership, versioning, isolation and cleanup across local and CI runs. Use only synthetic examples.
 - Check repeatability under fixed seeds and clocks and whether stale data or shared state can change the result.
 
-MODULE 10 — INT — INTEGRATION
+MODULE 11 — INT — INTEGRATION
 Produce a sequence diagram with evidence at each boundary from UI through API, storage, cache, workers and provider mocks. Track one business operation ID separately from delivery or attempt IDs. For a delayed acknowledgement and retry, show received, committed, emitted and rendered outcomes per attempt. Identify the first divergent boundary or where evidence ends. Distinguish mock results from approved sandbox records.
 
 INT01. BOUNDARY MAP
@@ -617,7 +680,7 @@ INT10. PROVIDER VERSION PARITY
 Apply these earlier instructions in this module.
 INT05 → API10
 
-MODULE 11 — OPS — DEVOPS
+MODULE 12 — OPS — DEVOPS
 Review the candidate build, release sequence, service lifecycle, persistent storage and rollback. Use existing pipeline and promotion records. Only build locally in isolation. Walk through a failed release on paper. Do not deploy, restart services or apply migrations. Include a release timeline with owner, stop conditions, retained data, rollback constraints and evidence.
 
 OPS01. REPRODUCIBILITY
@@ -660,7 +723,7 @@ OPS10. RELEASE STRATEGY AND INFRASTRUCTURE AS CODE
 - Map infrastructure as code to the intended environments, ownership, versioned plans and existing drift reports. Never apply a plan or query live infrastructure.
 - When applicable, trace canary cohorts or blue-green traffic switches, health thresholds, compatibility windows and rollback points from approved records. Identify who stops or resumes the rollout.
 
-MODULE 12 — REL — RELIABILITY AND OBSERVABILITY
+MODULE 13 — REL — RELIABILITY AND OBSERVABILITY
 Trace a local mocked timeout from user symptom to redacted logs and recovery. Include a timeline, observability gaps and recovery evidence. Keep simulated and historical timelines separate. Distinguish completed backups from verified restores. Never trigger real alerts.
 
 REL01. SERVICE OBJECTIVES
@@ -702,7 +765,7 @@ REL10. SYNTHETIC MONITORING AND DEPENDENCIES
 Apply these earlier instructions in this module.
 REL09 → PERF10
 
-MODULE 13 — SEARCH — TECHNICAL SEO
+MODULE 14 — SEARCH — TECHNICAL SEO
 Identify public routes intended for discovery and routes deliberately excluded. Sample index, detail, filtered list, localized, error and redirect templates. Produce a URL × intent × response × canonical × discovery source × observed indexing evidence table. Use local builds and supplied exports only. Never submit URLs to a crawler or search engine.
 
 SEARCH02. CRAWLABILITY AND INDEXABILITY
@@ -736,7 +799,7 @@ SEARCH08. SEARCH CONSOLE EVIDENCE
 Apply these earlier instructions in this module.
 SEARCH01 → FE24
 
-MODULE 14 — ACC — ACCESSIBILITY
+MODULE 15 — ACC — ACCESSIBILITY
 Review complete tasks on public and private views, including error and recovery states. Target WCAG 2.2 A and AA. Record route, user task, criterion ID, method, browser, assistive technology, actual outcome and evidence per case. Account for exceptions, criteria outside the sample and untested tasks. Separate manual from automated evidence. Never certify conformance.
 
 ACC02. KEYBOARD AND FOCUS
@@ -766,7 +829,7 @@ ACC08. READING AND ADAPTATION
 Apply these earlier instructions in this module.
 ACC01 → FE16, ACC06 → FE04
 
-MODULE 15 — PRIV — PRIVACY
+MODULE 16 — PRIV — PRIVACY
 Provide a field category × purpose × recipient × retention matrix. Trace one fictional field from collection to documented deletion across primary and secondary stores. Compare product notices to recorded behavior. Use only synthetic examples. Flag unresolved decisions for privacy or legal review. Never claim legal compliance.
 
 PRIV01. INVENTORY
@@ -805,7 +868,7 @@ PRIV09. PORTABILITY AND CONSENT HISTORY
 - Map a fictional export request to a documented portable format, field scope, timing and delivery process. Compare the sample with active, archived and derived data.
 - Reconstruct consent history with policy version, purpose, effective time and withdrawal. Compare it with processing records, recipients and exceptions. Use sanitized records only.
 
-MODULE 16 — AI — FEATURE VERIFICATION (AI-GENERATED CODE)
+MODULE 17 — AI — FEATURE VERIFICATION (AI-GENERATED CODE)
 Check feature completeness against documented promises, irrespective of authorship. For AI-powered products, separate proof that the adapter is wired up from evidence of model quality, retrieval accuracy or grounding. For each claim record intended mode, active flags, reachable entry point, adapter, persistence, test assertions and observed final outcome. Compare demo and intended release paths without invoking live services. A fixture reachable only in a test or demo does not establish simulated release behavior. Mark the claim Unverified if its intended path cannot be established. Never infer authorship from style.
 
 AI01. CLAIMS
@@ -844,7 +907,7 @@ AI09. DELIVERY
 - Compare documented setup, scripts and claimed verification to current evidence. Show claim × implementation × observed outcome.
 - Classify claims separately from case statuses as Complete, Partial, Simulated, Unreachable, Contradicted or Unverified. Cite mode and reachability evidence for each classification.
 
-MODULE 17 — AN — ANALYTICS AND TRACKING
+MODULE 18 — AN — ANALYTICS AND TRACKING
 Map the measurement plan to local application events, data layer, tags and reporting destinations such as GA4, Google Tag Manager and Meta Pixel where present. Use a local collector mock or sanitized recordings. Never send telemetry externally. Produce an event × trigger × expected count × observed count × payload × consent × destination table.
 
 AN01. EVENT CONTRACT
@@ -871,7 +934,7 @@ AN06. FUNNEL AND RECONCILIATION
 - Reconcile funnel steps, unique users, transactions and net revenue with a fixed synthetic ledger. Align date window, time zone, currency, attribution lag and refunds.
 - Quantify missing, duplicated and unmatched IDs. Separate consent exclusions from unexplained losses. Require approved reporting evidence to claim dashboard accuracy.
 
-MODULE 18 — LOC — INTERNATIONALIZATION AND LOCALIZATION
+MODULE 19 — LOC — INTERNATIONALIZATION AND LOCALIZATION
 Identify supported locales, scripts, calendars, time zones and fallback rules from requirements. For Thai products include th-TH, en or the actual alternate locale and Asia/Bangkok versus UTC where applicable. Use a fixed clock and synthetic fixtures. Report locale × task × stored value × displayed value × fallback with evidence.
 
 LOC01. LANGUAGE SELECTION
@@ -898,7 +961,7 @@ LOC06. LANGUAGE METADATA
 - For public localized pages check lang, writing direction where relevant, translated paths, canonical URLs and reciprocal hreflang references.
 - Compare server-rendered and hydrated locale selection. Verify deep links and fallback pages preserve intended language and content.
 
-MODULE 19 — MEDIA — FILE AND MEDIA MANAGEMENT
+MODULE 20 — MEDIA — FILE AND MEDIA MANAGEMENT
 Map upload, processing, storage, delivery, replacement, archival and disposal. Use small synthetic files, disposable storage and local adapters only. Report logical file ID × version × object × derivatives × references × lifecycle state × evidence. Never change existing assets.
 
 MEDIA01. SUPPORTED INPUTS
@@ -925,7 +988,7 @@ MEDIA06. QUOTA AND COST
 - Reconcile originals, derived assets, failed uploads, retained copies and transfer volumes against storage accounting.
 - Compare quota warnings and recovery with the documented plan. Estimate costs only from supported usage and pricing for the same period.
 
-MODULE 20 — MSG — EMAIL AND NOTIFICATIONS
+MODULE 21 — MSG — EMAIL AND NOTIFICATIONS
 Map transactional email, push and in-app messages to business triggers. Use fictional recipients and local capture transports only. Never contact live providers, send messages or register devices. Report trigger × channel × expected deliveries × attempts × final state × evidence.
 
 MSG01. ELIGIBILITY AND PREFERENCES
@@ -952,7 +1015,11 @@ MSG06. FAILURE AND RECOVERY
 - Simulate a failed notification after a successful operation. Verify the business outcome remains consistent and users can recover through the intended fallback.
 - Check retry ownership, support visibility and final delivery reporting from redacted evidence. Separate local rendering from actual delivery assurance.
 
-MODULE 21 — PWA — PWA AND OFFLINE
+MSG07. SENDER AUTHENTICATION AND DELIVERABILITY
+- Compare supplied DNS records and provider settings for SPF, DKIM and DMARC with every domain and service that sends mail. Check alignment with the visible From domain, DMARC policy, report recipient and duplicate SPF records. Do not query or change live DNS. Mark missing records Blocked.
+- Review bounce and complaint handling, suppression lists, separation of transactional and marketing mail and one-click unsubscribe for bulk mail. Compare supplied delivery reports by receiving provider and period. Passing authentication does not prove inbox placement.
+
+MODULE 22 — PWA — PWA AND OFFLINE
 Establish the promised installation, caching and offline behavior by browser and platform. Use disposable local browser profiles, an isolated origin and synthetic data. Never change a user's service workers, cache or storage. Produce a browser × installed version × connectivity × task × cached version × sync result table.
 
 PWA01. MANIFEST AND INSTALLATION
@@ -979,7 +1046,7 @@ PWA06. UPDATES AND ROLLBACK
 - With existing local version fixtures compare old and new builds across an open tab, a fresh launch, deferred notification and reload.
 - Check update messaging, unsaved data, offline compatibility and recovery when an asset is missing. Mark unavailable version pairs Blocked. Never deploy.
 
-MODULE 22 — ML — AI-POWERED FEATURES
+MODULE 23 — ML — AI-POWERED FEATURES
 Evaluate a user-facing AI capability such as search, recommendations, summarization or chat. Code authorship is outside this module. Use approved, sanitized evaluation records, existing isolated local models or deterministic mocks with external effects disabled. Never send prompts, documents or user data to a live provider. Mocks verify integration behavior only. Report task × reference outcome × retrieved evidence × model result × review method × uncertainty.
 
 ML01. TASK AND EVALUATION SET
@@ -1006,7 +1073,11 @@ ML06. REGRESSION DECISION
 - Compare versions on the same cases, corpus and settings. Explain quality, latency, cost and abstention tradeoffs with sample limitations.
 - List unresolved high-consequence outputs for qualified review. Keep measured regressions separate from subjective preference.
 
-MODULE 23 — COST — INFRASTRUCTURE COST
+ML07. UNTRUSTED CONTENT AND TOOL PERMISSIONS
+- Trace text from users, uploaded files, web pages, email and retrieved documents into the prompt. Check that it is kept apart from instructions, that no secret or other user's data enters the context and that prompt wording is not the only safeguard against prompt injection.
+- List each tool or action the model can call with its permissions, server-side authorization, argument validation, usage limit and confirmation before irreversible effects. Verify that tools act with the requesting user's rights and that model output, links and images are treated as untrusted when rendered. Use a deterministic mock reply to confirm that server code refuses an action outside those rights. Do not craft inputs to manipulate a model.
+
+MODULE 24 — COST — INFRASTRUCTURE COST
 Use only approved, redacted bills, usage exports, rate sheets and allocation records. Never access billing consoles, change resources or purchase services. State reporting period, currency, time zone, pricing date and environments. Provide service × usage × unit × applicable rate × cost × evidence with an unreconciled total and a list of unknowns.
 
 COST01. BILLING BOUNDARY
@@ -1033,7 +1104,7 @@ COST06. BUDGET AND OPTIONS
 - Compare like periods and isolate changes in traffic, unit price and resource mix. Identify unused-resource candidates and anomalous growth.
 - For each possible saving show baseline, calculation, uncertainty, migration effort and reliability or retention tradeoffs. Never invent savings or recommend deleting a resource without ownership evidence.
 
-MODULE 24 — POST — POST-DEPLOYMENT VERIFICATION
+MODULE 25 — POST — POST-DEPLOYMENT VERIFICATION
 Review an already deployed release from supplied, approved, redacted records only. Do not query production, open live dashboards, run smoke tests, change traffic or flags, trigger alerts, deploy or roll back. Use a timeline and a before × after × control table. State the observed effect on users, remaining uncertainty and the next decision for the release owner.
 
 POST01. DEPLOYED IDENTITY
@@ -1060,7 +1131,7 @@ POST06. FOLLOW-UP
 - Describe the observed release as stable within the measured scope, degraded, or inconclusive. Do not claim stability when mandatory evidence is stale or missing.
 - Record open symptoms, next observation window, responsible role and recovery evidence needed. Keep this assessment separate from any future release decision.
 
-MODULE 25 — PROD — PRODUCTION READINESS
+MODULE 26 — PROD — PRODUCTION READINESS
 Identify the candidate build, release criteria and target audience. Review existing evidence for each gate. Resolve contradictions only with supporting records. Record gaps explicitly. Walk through rollback on paper. Tie every decision to the candidate. Use the release rules at the end of this prompt.
 
 PROD01. CANDIDATE
@@ -1076,7 +1147,7 @@ PROD03. DATA
 - Walk through partial release and read compatibility for both versions.
 
 PROD04. ASSURANCE
-- Map existing approved security, privacy, accessibility and public SEO evidence.
+- Map existing approved security, privacy, accessibility and public SEO evidence. Include the security code review of this revision and show its absence as an evidence gap.
 - Identify mandatory decisions and missing signoffs without claiming certification.
 
 PROD05. CAPACITY

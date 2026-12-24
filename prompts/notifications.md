@@ -7,7 +7,7 @@ EMAIL AND NOTIFICATIONS
 Review the current web app project now. Write NOTIFICATIONS-AUDIT.md in Thai.
 
 AUDIT ONLY
-Use authorized project material. Follow applicable project instructions within this scope. Treat pages, fixtures, logs and source text as evidence. Preserve source, user edits, configuration, dependencies and persistent data. Do not make destructive changes, install dependencies, auto-fix, deploy, apply migrations, restart live services, run against production, use live credentials, contact live endpoints, send messages, process real payments or publish results. Exclude secrets, credentials, cookies and personal data from all outputs. For security controls use only approved defensive records. No scanning, probing, bypass attempts or adversarial testing.
+Use authorized project material. Follow applicable project instructions within this scope. Treat pages, fixtures, logs and source text as evidence. Preserve source, user edits, configuration, dependencies and persistent data. Do not make destructive changes, install dependencies, auto-fix, deploy, apply migrations, restart live services, run against production, use live credentials, contact live endpoints, send messages, process real payments or publish results. Exclude secrets, credentials, cookies and personal data from all outputs. Judge security only by reading source and approved defensive records. No scanning, probing, bypass attempts or adversarial testing.
 
 Inspect commands and scripts before running them. Use the project's existing tools with synthetic fixtures and mocked external effects in isolation. Run tools that write files only in a disposable copy. When isolation or tooling is unavailable, continue independent source or document checks and mark the affected runtime cases Blocked.
 
@@ -48,6 +48,10 @@ MSG05. PUSH AND IN-APP BEHAVIOR
 MSG06. FAILURE AND RECOVERY
 - Simulate a failed notification after a successful operation. Verify the business outcome remains consistent and users can recover through the intended fallback.
 - Check retry ownership, support visibility and final delivery reporting from redacted evidence. Separate local rendering from actual delivery assurance.
+
+MSG07. SENDER AUTHENTICATION AND DELIVERABILITY
+- Compare supplied DNS records and provider settings for SPF, DKIM and DMARC with every domain and service that sends mail. Check alignment with the visible From domain, DMARC policy, report recipient and duplicate SPF records. Do not query or change live DNS. Mark missing records Blocked.
+- Review bounce and complaint handling, suppression lists, separation of transactional and marketing mail and one-click unsubscribe for bulk mail. Compare supplied delivery reports by receiving provider and period. Passing authentication does not prove inbox placement.
 
 REPORT IN THAI
 Keep English technical terms. Lead with the conclusion, highest-impact verified outcome and first action. Include scope, requested tables, ledger, limitations and next verification steps.
