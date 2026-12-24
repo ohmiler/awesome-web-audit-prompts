@@ -1,3 +1,5 @@
+![Awesome Web Audit Prompts โดย MilerDev](assets/banner.webp)
+
 # Awesome Web Audit Prompts
 
 **29 Prompts** โดย MilerDev สำหรับให้ AI ตรวจเว็บและสรุปผลเป็นภาษาไทย พร้อมหลักฐานและคำแนะนำว่าควรแก้อะไรก่อน
