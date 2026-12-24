@@ -5,7 +5,7 @@ const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root), 'utf8').replace(/\r\n/g, '\n')
 assert(process.argv.slice(2).every(arg => arg === '--check'), 'Usage: node scripts/build.mjs [--check]')
 const check = process.argv.includes('--check')
-const expectedModules = 25
+const expectedModules = 26
 const expectedPrompts = expectedModules + 3
 const recordsOnly = new Set(['security', 'post-deployment', 'cost'])
 

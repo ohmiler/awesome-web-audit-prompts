@@ -442,6 +442,68 @@ This module is records-only. Use approved policies, sanitized templates and exis
 - Map each documented obligation to its applicable standard, edition, control identifier, responsible role and approved assurance record. Retain the stated scope and exceptions.
 - Compare the review date, release changes and validity window to the renewal policy. Show evidence age and next review where known. Do not invent an expiry date or certify compliance.
 
+## SCR security-code | Security code review | SECURITY-CODE-AUDIT.md
+
+Read the project source to find missing or broken protections. Work from source, schema, policies stored in the repository, redacted configuration templates, lockfiles and existing local tests. Never send crafted input to a running app or write exploit steps. Do not open .env or similar environment files even when tracked. Read the source once and list every entry point, including pages, API routes, server actions, RPC, webhooks, workers, scheduled jobs and file downloads. Then settle the case list. Produce an entry point × caller × authentication check × ownership or tenant check × input validation × evidence table.
+State each expected result as a source-level claim, for example every order read filters by the signed-in owner. Trace the whole path, including middleware, framework defaults, shared helpers and database policies, before marking Fail. Pass covers only the traced source at this revision, never the deployed system. Cite the file and line of the check, or of the operation that lacks one. Describe the affected data and the smallest fix without a working attack. List entry points that were not traced. A clean result does not replace a penetration test.
+Use one case per entry point and protection. Create no runtime cases and state runtime behavior as outside this review. Mark a case Blocked when a required feature has no source to inspect and N/A when the feature is neither required nor present. If library source is unavailable, rely on documented behavior of the pinned version and lower the confidence. Include defects in payment, enrollment or input rules found while tracing, even without a matching topic.
+For this review P0 lets someone read or change other people's data, money or privileges without permission. P1 has the same effect only under an extra condition or exposes limited data. P2 weakens a safeguard. P3 is hardening. Give Pass cases one line each and keep the detail for Fail and Blocked.
+
+### SCR01. ENTRY POINTS AND AUTHENTICATION
+
+- For each entry point locate the server-side check that establishes identity. Flag protection that exists only in the interface, client routing or a hidden button.
+- Check that middleware matchers and route groups cover every intended path, including alternate methods, server actions and internal or debug endpoints. Confirm that public entry points are public by requirement.
+
+### SCR02. OWNERSHIP AND ROLES
+
+- Trace each record identifier from the request to the query. Verify that the server derives the user from the session and limits reads, updates, deletes, exports and downloads to permitted records.
+- Compare role checks across every route to the same action. Flag roles, prices, owners or status values accepted from the client and request bodies assigned to models without an allowed field list.
+
+### SCR03. TENANT ISOLATION
+
+- Where accounts, shops or organizations share storage, follow the tenant identifier through queries, joins, totals, search, background jobs, file paths and exports. Verify membership on the server instead of trusting an identifier in the request.
+- Inspect row-level security policies and the connections that bypass them, such as service or admin keys. List every query without a tenant condition with its justification or mark it unresolved.
+
+### SCR04. INJECTION AND UNSAFE RENDERING
+
+- Follow untrusted values into SQL, shell commands, file paths, templates, redirects, server-side requests and deserialization. Confirm parameterization, allowlists or escaping at the point of use.
+- Find raw HTML rendering, converted markdown, user-supplied links and uploaded SVG. Verify sanitization in every view that displays them, including admin screens and email.
+
+### SCR05. SECRETS IN SOURCE AND CLIENT CODE
+
+- Search tracked files, fixtures, client-exposed variables, existing build output and logging calls for embedded keys, tokens and passwords. Report only location and credential type. Never print, copy or use the value.
+- Check by file name whether environment files are ignored and untracked, including in accessible history. Recommend rotation by the owner for any exposed credential. Deleting the line does not revoke it.
+
+### SCR06. SESSIONS AND ACCOUNT RECOVERY
+
+- Inspect cookie flags, token storage, expiry, logout, session renewal after sign-in and password hashing. Check that reset links, invitations and one-time codes are unpredictable, short-lived, single-use and bound to the account.
+- Check cross-site request protection on writes that rely on cookies. Review cross-origin rules that combine credentials with broad or reflected origins.
+
+### SCR07. WEBHOOKS AND PAYMENT CALLBACKS
+
+- Verify that each callback checks the provider signature as documented, usually over the raw body, before any effect. Check that stale deliveries are rejected where the provider supplies a timestamp and that a repeated event ID takes effect once.
+- Confirm that fulfillment relies on a verified server-side payment record matching order, amount and currency. Flag access granted from a success page, query parameter or client message.
+
+### SCR08. PRIVATE DATA IN CACHES AND RESPONSES
+
+- For personal or tenant data inspect cache keys, framework data caches, static rendering, CDN headers and service worker rules. Flag a shared cache entry whose key omits the user, tenant or permission that changes the result.
+- Compare returned fields with what the view needs. Flag whole-record responses, hidden fields sent to client components, detailed internal errors and personal data in logs or URLs.
+
+### SCR09. RATE LIMITS AND RESOURCE USE
+
+- Locate limits for sign-in, one-time codes, password reset, registration, messaging, uploads and costly search or AI calls. Check the counting key, whether the limit holds across instances and what happens when its store is unavailable.
+- Check bounds on body size, page size, file count and nested queries. Report missing limits from source only. Do not generate traffic.
+
+### SCR10. DEPENDENCIES WITH KNOWN VULNERABILITIES
+
+- Compare exact locked versions, direct and transitive, with a supplied dated advisory report. Only with the user's explicit approval, run the package manager's read-only audit command, which sends package names and versions to its registry. Never apply fixes or upgrades.
+- For each match record advisory ID, affected range, fixed version and whether the vulnerable code is reachable. Without a report or approval mark this Blocked. Report a missing lockfile as its own finding. Never list vulnerabilities from memory.
+
+### SCR11. FILE UPLOADS AND DOWNLOADS
+
+- Check that the server validates size, content type and count, generates storage names and keeps uploads out of executable paths. Separate browser-side checks from server enforcement.
+- For private files verify the permission check before a download or signed link is issued, link expiry and storage access rules in source. Flag private files placed in public folders or buckets.
+
 ## API api | API contracts | API-AUDIT.md
 
 Create an endpoint ledger with transport, version, method, path, audience, input, output, media type, status, error shape, client and owner. Compare documented examples with the local handler and consumer parser using normal, empty and invalid fixtures. Distinguish absent, null and empty fields. For async operations separate receipt from completion. For RPC and streams verify error and reconnect conventions. Show each mismatch by endpoint, field and affected consumer with a sanitized before/after example and migration steps for breaking changes.
@@ -576,6 +638,21 @@ Model a critical flow as a state transition table. Link every business invariant
 
 - Where subscriptions exist, trace trial, activation, renewal, plan change, failed collection, grace period and cancellation at period end under a fixed clock.
 - Recalculate mid-cycle proration, credits and partial refunds using the documented rounding policy. Reconcile invoice, payment ledger, access rights and visible balance after duplicate or late events.
+
+### BL11. ABUSE AND FAIR USE
+
+- List benefits worth gaming, such as trials, coupons, referrals, points, stock holds, reviews and free AI usage. Compare limits per account, payment method and device with the written policy. Include who reviews a suspected case and how a wrongly blocked customer recovers.
+- With synthetic accounts repeat one benefit past its documented limit in isolation. Compare granted benefits, records and the message shown. Where no policy exists, record a product decision instead of a defect.
+
+### BL12. USER CONTENT AND MODERATION
+
+- Where users publish content, trace submission, visibility, reporting, review, removal, appeal and repeated violations. Include comments, profiles, images, messages and automated or spam accounts.
+- Follow one synthetic reported item to its final state. Check that removed content disappears from pages, search, feeds, caches and notifications and that the decision records actor, reason and time.
+
+### BL13. THAI PAYMENTS AND TAX DOCUMENTS
+
+- Where used, trace PromptPay QR and bank transfer from order amount and reference through expiry, late, short, excess and duplicate payment. For slip checks compare the transaction reference, receiving account, amount and time with a trusted bank or provider result. An uploaded image alone does not prove payment. One transaction reference must not settle two orders.
+- Recalculate VAT-inclusive and VAT-exclusive totals using the rate and document rules supplied by the business. Check numbering, seller and buyer details, reissue and cancellation of receipts and tax invoices (ใบกำกับภาษี), and credit notes (ใบลดหนี้) after refunds. Refer tax questions to the accountant.
 
 ## PERF performance | Performance | PERFORMANCE-AUDIT.md
 
@@ -1143,6 +1220,11 @@ Map transactional email, push and in-app messages to business triggers. Use fict
 - Simulate a failed notification after a successful operation. Verify the business outcome remains consistent and users can recover through the intended fallback.
 - Check retry ownership, support visibility and final delivery reporting from redacted evidence. Separate local rendering from actual delivery assurance.
 
+### MSG07. SENDER AUTHENTICATION AND DELIVERABILITY
+
+- Compare supplied DNS records and provider settings for SPF, DKIM and DMARC with every domain and service that sends mail. Check alignment with the visible From domain, DMARC policy, report recipient and duplicate SPF records. Do not query or change live DNS. Mark missing records Blocked.
+- Review bounce and complaint handling, suppression lists, separation of transactional and marketing mail and one-click unsubscribe for bulk mail. Compare supplied delivery reports by receiving provider and period. Passing authentication does not prove inbox placement.
+
 ## PWA pwa | PWA and offline | PWA-AUDIT.md
 
 Establish the promised installation, caching and offline behavior by browser and platform. Use disposable local browser profiles, an isolated origin and synthetic data. Never change a user's service workers, cache or storage. Produce a browser × installed version × connectivity × task × cached version × sync result table.
@@ -1210,6 +1292,11 @@ Evaluate a user-facing AI capability such as search, recommendations, summarizat
 
 - Compare versions on the same cases, corpus and settings. Explain quality, latency, cost and abstention tradeoffs with sample limitations.
 - List unresolved high-consequence outputs for qualified review. Keep measured regressions separate from subjective preference.
+
+### ML07. UNTRUSTED CONTENT AND TOOL PERMISSIONS
+
+- Trace text from users, uploaded files, web pages, email and retrieved documents into the prompt. Check that it is kept apart from instructions, that no secret or other user's data enters the context and that prompt wording is not the only safeguard against prompt injection.
+- List each tool or action the model can call with its permissions, server-side authorization, argument validation, usage limit and confirmation before irreversible effects. Verify that tools act with the requesting user's rights and that model output, links and images are treated as untrusted when rendered. Use a deterministic mock reply to confirm that server code refuses an action outside those rights. Do not craft inputs to manipulate a model.
 
 ## COST cost | Infrastructure cost | COST-AUDIT.md
 
@@ -1300,7 +1387,7 @@ Identify the candidate build, release criteria and target audience. Review exist
 
 ### PROD04. ASSURANCE
 
-- Map existing approved security, privacy, accessibility and public SEO evidence.
+- Map existing approved security, privacy, accessibility and public SEO evidence. Include the security code review of this revision and show its absence as an evidence gap.
 - Identify mandatory decisions and missing signoffs without claiming certification.
 
 ### PROD05. CAPACITY

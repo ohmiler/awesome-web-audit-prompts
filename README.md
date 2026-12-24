@@ -1,6 +1,6 @@
 # Awesome Web Audit Prompts
 
-**28 Prompts** โดย MilerDev สำหรับให้ AI ตรวจเว็บและสรุปผลเป็นภาษาไทย พร้อมหลักฐานและคำแนะนำว่าควรแก้อะไรก่อน
+**29 Prompts** โดย MilerDev สำหรับให้ AI ตรวจเว็บและสรุปผลเป็นภาษาไทย พร้อมหลักฐานและคำแนะนำว่าควรแก้อะไรก่อน
 
 ## เริ่มจากตรงไหนดี
 
@@ -23,7 +23,7 @@
 
 <a name="audit-order"></a>
 
-## ลำดับแนะนำสำหรับการตรวจ 25 หมวด
+## ลำดับแนะนำสำหรับการตรวจ 26 หมวด
 
 ใช้ทีละ Prompt ตาม 7 ขั้นตอนด้านล่าง **ข้ามหมวดที่ไม่เกี่ยวข้องกับเว็บของคุณได้** หากพบปัญหาสำคัญ แนะนำให้แก้ไขแล้วใช้ **Re-Audit** ตรวจซ้ำก่อนไปขั้นถัดไป
 
@@ -32,7 +32,7 @@
 | ลำดับ | Prompt | ตรวจอะไร | ไฟล์รายงาน |
 | ---: | --- | --- | --- |
 | 1 | [Feature Verification](prompts/ai-code.md) | ฟีเจอร์ที่ระบุว่าเสร็จแล้ว ใช้งานได้จริงครบทุกขั้นตอนไหม | AI-CODE-AUDIT.md |
-| 2 | [Business Logic](prompts/business-logic.md) | ยอดเงิน ส่วนลด การคืนเงิน และสิทธิ์ผู้ใช้ถูกต้องไหม | BUSINESS-LOGIC-AUDIT.md |
+| 2 | [Business Logic](prompts/business-logic.md) | ยอดเงิน ส่วนลด การคืนเงิน PromptPay และสิทธิ์ผู้ใช้ถูกต้องไหม | BUSINESS-LOGIC-AUDIT.md |
 | 3 | [Architecture](prompts/architecture.md) | โค้ดแต่ละส่วนเชื่อมกันอย่างไร ถ้าแก้จุดหนึ่งจะกระทบอะไรบ้าง | ARCHITECTURE-AUDIT.md |
 
 ### ขั้นที่ 2 ตรวจโค้ดและโครงสร้างข้อมูล
@@ -59,33 +59,36 @@
 | ลำดับ | Prompt | ตรวจอะไร | ไฟล์รายงาน |
 | ---: | --- | --- | --- |
 | 13 | [Files & Media](prompts/file-media.md) | อัปโหลด ดาวน์โหลด และจัดการไฟล์ได้ครบไหม | FILE-MEDIA-AUDIT.md |
-| 14 | [Email & Notifications](prompts/notifications.md) | อีเมลและการแจ้งเตือนส่งถูกคน ถูกเวลา และไม่ซ้ำไหม | NOTIFICATIONS-AUDIT.md |
+| 14 | [Email & Notifications](prompts/notifications.md) | อีเมลและการแจ้งเตือนส่งถูกคน ถูกเวลา ไม่ซ้ำ และไม่เสี่ยงเข้าสแปมไหม | NOTIFICATIONS-AUDIT.md |
 | 15 | [Analytics & Tracking](prompts/analytics.md) | ยอดซื้อใน Analytics ตกหล่นหรือถูกนับซ้ำไหม | ANALYTICS-AUDIT.md |
-| 16 | [AI Features](prompts/ai-features.md) | คำตอบของ AI ในเว็บถูกต้องและมีแหล่งอ้างอิงรองรับไหม | AI-FEATURES-AUDIT.md |
+| 16 | [AI Features](prompts/ai-features.md) | คำตอบของ AI ในเว็บถูกต้อง มีแหล่งอ้างอิง และไม่ทำเกินสิทธิ์ผู้ใช้ไหม | AI-FEATURES-AUDIT.md |
 
 ### ขั้นที่ 5 ตรวจความปลอดภัยและคุณภาพ
 
 | ลำดับ | Prompt | ตรวจอะไร | ไฟล์รายงาน |
 | ---: | --- | --- | --- |
-| 17 | [Security Controls](prompts/security.md) | มีหลักฐานยืนยันมาตรการป้องกันตามนโยบายครบไหม | SECURITY-AUDIT.md |
-| 18 | [Privacy](prompts/privacy.md) | เว็บเก็บ ใช้ และลบข้อมูลตามที่แจ้งผู้ใช้ไว้ไหม | PRIVACY-AUDIT.md |
-| 19 | [Testing & QA](prompts/testing.md) | ชุดทดสอบจับข้อผิดพลาดที่สำคัญได้จริงไหม | TESTING-AUDIT.md |
-| 20 | [Performance](prompts/performance.md) | เว็บช้าตรงไหน และมีผลวัดอะไรยืนยันบ้าง | PERFORMANCE-AUDIT.md |
+| 17 | [Security Code Review](prompts/security-code.md) | โค้ดมีช่องโหว่ไหม เช่น ลืมเช็กสิทธิ์ เห็นข้อมูลข้ามบัญชี หรือฝังรหัสลับไว้ | SECURITY-CODE-AUDIT.md |
+| 18 | [Security Controls](prompts/security.md) | เอกสารและหลักฐานยืนยันมาตรการป้องกันตามนโยบายครบไหม | SECURITY-AUDIT.md |
+| 19 | [Privacy](prompts/privacy.md) | เว็บเก็บ ใช้ และลบข้อมูลตามที่แจ้งผู้ใช้ไว้ไหม | PRIVACY-AUDIT.md |
+| 20 | [Testing & QA](prompts/testing.md) | ชุดทดสอบจับข้อผิดพลาดที่สำคัญได้จริงไหม | TESTING-AUDIT.md |
+| 21 | [Performance](prompts/performance.md) | เว็บช้าตรงไหน และมีผลวัดอะไรยืนยันบ้าง | PERFORMANCE-AUDIT.md |
 
 ### ขั้นที่ 6 ตรวจความพร้อมก่อนเปิดใช้งาน
 
 | ลำดับ | Prompt | ตรวจอะไร | ไฟล์รายงาน |
 | ---: | --- | --- | --- |
-| 21 | [Reliability & Observability](prompts/reliability.md) | เมื่อระบบขัดข้อง ทีมจะรู้ทันและกู้คืนได้ไหม | RELIABILITY-AUDIT.md |
-| 22 | [DevOps](prompts/devops.md) | ขั้นตอน Build, Deploy และย้อนเวอร์ชันมีจุดเสี่ยงตรงไหน | DEVOPS-AUDIT.md |
-| 23 | [Infrastructure Cost](prompts/cost.md) | ค่าใช้จ่ายมาจากไหน และต้นทุนต่อผู้ใช้เท่าไร | COST-AUDIT.md |
-| 24 | [Production Readiness](prompts/production-readiness.md) | ยังมีปัญหาหรือผลตรวจที่ต้องยืนยันก่อนปล่อยเวอร์ชันนี้ไหม | PRODUCTION-READINESS.md |
+| 22 | [Reliability & Observability](prompts/reliability.md) | เมื่อระบบขัดข้อง ทีมจะรู้ทันและกู้คืนได้ไหม | RELIABILITY-AUDIT.md |
+| 23 | [DevOps](prompts/devops.md) | ขั้นตอน Build, Deploy และย้อนเวอร์ชันมีจุดเสี่ยงตรงไหน | DEVOPS-AUDIT.md |
+| 24 | [Infrastructure Cost](prompts/cost.md) | ค่าใช้จ่ายมาจากไหน และต้นทุนต่อผู้ใช้เท่าไร | COST-AUDIT.md |
+| 25 | [Production Readiness](prompts/production-readiness.md) | ยังมีปัญหาหรือผลตรวจที่ต้องยืนยันก่อนปล่อยเวอร์ชันนี้ไหม | PRODUCTION-READINESS.md |
 
 ### ขั้นที่ 7 ตรวจหลังเปิดใช้งานจริง
 
 | ลำดับ | Prompt | ตรวจอะไร | ไฟล์รายงาน |
 | ---: | --- | --- | --- |
-| 25 | [Post-Deployment](prompts/post-deployment.md) | เวอร์ชันที่ปล่อยตรงกับที่ทดสอบไหม เว็บช้าลงหรือมีข้อผิดพลาดเพิ่มไหม | POST-DEPLOYMENT-AUDIT.md |
+| 26 | [Post-Deployment](prompts/post-deployment.md) | เวอร์ชันที่ปล่อยตรงกับที่ทดสอบไหม เว็บช้าลงหรือมีข้อผิดพลาดเพิ่มไหม | POST-DEPLOYMENT-AUDIT.md |
+
+**Security Code Review** อ่านโค้ดอย่างเดียว ไม่ยิงทดสอบเว็บ และไม่ได้แทนการทดสอบเจาะระบบโดยผู้เชี่ยวชาญ ถ้าอยากตรวจช่องโหว่ใน package ด้วย ให้แนบรายงานที่มี หรือพิมพ์ต่อท้ายว่าอนุญาตให้รันคำสั่ง audit ของ package manager
 
 สำหรับ **Security Controls**, **Infrastructure Cost** และ **Post-Deployment** ให้เตรียมรายงานหรือเอกสารที่ปกปิดข้อมูลลับแล้ว AI จะตรวจจากหลักฐานที่ให้เท่านั้น
 
